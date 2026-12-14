@@ -1,577 +1,762 @@
 
 
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#160d1c">
-<title>青春为名 · 巡演记忆</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#100c19">
+<title>青春为名 · 巡演记忆典藏馆</title>
 <style>
 :root{
-  --bg:#160d1c;
-  --panel:#25172c;
-  --panel2:#302039;
-  --gold:#e9ce98;
-  --pink:#edb6c9;
-  --white:#fff6fa;
-  --muted:#bcaabb;
-  --line:rgba(233,206,152,.22);
+ --bg:#100c19;--panel:#21192d;--panel2:#30233a;
+ --gold:#e9c990;--pink:#e8aabd;--white:#fff8f5;
+ --muted:#b6a8b7;--line:rgba(233,201,144,.23);
+ --green:#9dcbb0;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;background:
-  radial-gradient(ellipse at 50% 0%,#46233e 0%,transparent 48%),
-  var(--bg);
-  color:var(--white);
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",
-  "Microsoft YaHei",sans-serif;
-  min-height:100vh;
+ margin:0;background:
+ radial-gradient(ellipse at 50% -10%,#55324e 0,transparent 43%),
+ radial-gradient(ellipse at 100% 60%,#241b38 0,transparent 40%),var(--bg);
+ color:var(--white);
+ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+ min-height:100vh;
 }
-button{font:inherit}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.topbar{
-  position:sticky;top:0;z-index:20;
-  display:flex;justify-content:space-between;align-items:center;
-  padding:13px 18px;background:rgba(22,13,28,.92);
-  backdrop-filter:blur(16px);border-bottom:1px solid var(--line);
+.top{
+ position:sticky;top:0;z-index:30;display:flex;
+ justify-content:space-between;align-items:center;
+ padding:13px 17px;background:rgba(16,12,25,.94);
+ border-bottom:1px solid var(--line);backdrop-filter:blur(16px)
 }
-.brand{font-family:Georgia,serif;letter-spacing:2px;color:var(--gold);font-size:14px}
-.menu-btn{
-  background:transparent;border:1px solid var(--line);
-  color:var(--white);border-radius:20px;padding:7px 13px;
+.logo{font-family:Georgia,serif;letter-spacing:2px;color:var(--gold);font-size:13px}
+.top button{background:none;color:var(--white);border:1px solid var(--line);border-radius:20px;padding:7px 13px}
+.nav{
+ display:none;position:sticky;top:49px;z-index:29;
+ background:#181221;border-bottom:1px solid var(--line);
+ padding:9px;gap:7px;flex-wrap:wrap
 }
-nav{
-  display:none;padding:10px 12px;background:#211429;
-  border-bottom:1px solid var(--line);flex-wrap:wrap;gap:7px;
+.nav.show{display:flex}
+.nav button{
+ background:transparent;color:var(--muted);
+ border:1px solid var(--line);border-radius:20px;padding:8px 12px;font-size:11px
 }
-nav.open{display:flex}
-nav button{
-  border:1px solid var(--line);background:transparent;
-  color:var(--muted);padding:8px 12px;border-radius:20px;font-size:12px;
-}
-nav button.active{background:var(--gold);color:#241525}
-main{max-width:900px;margin:auto;padding:0 15px 55px}
+.nav button.active{background:var(--gold);color:#241728}
+main{max-width:940px;margin:auto;padding:0 14px 50px}
 .page{display:none;animation:fade .35s ease}
 .page.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .hero{
-  min-height:590px;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;
-  padding:65px 15px 45px;position:relative;overflow:hidden;
+ min-height:640px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;
+ position:relative;overflow:hidden;padding:65px 15px 45px
 }
 .hero:before,.hero:after{
-  content:"";position:absolute;border:1px solid rgba(233,206,152,.15);
-  border-radius:50%;width:310px;height:310px;pointer-events:none;
+ content:"";position:absolute;border:1px solid rgba(233,201,144,.15);
+ border-radius:50%;width:300px;height:300px;pointer-events:none
 }
-.hero:after{width:420px;height:420px}
-.hero-kicker{font-size:11px;letter-spacing:5px;color:var(--gold)}
+.hero:after{width:440px;height:440px}
+.hero-kicker{color:var(--gold);font-size:10px;letter-spacing:6px}
 .hero h1{
-  font-family:Georgia,"Songti SC",serif;font-weight:400;
-  font-size:clamp(38px,9vw,66px);letter-spacing:5px;
-  line-height:1.3;margin:27px 0 12px;
-  text-shadow:0 0 30px rgba(237,182,201,.25);
+ font-family:Georgia,"Songti SC",serif;font-size:clamp(43px,10vw,75px);
+ font-weight:400;letter-spacing:8px;line-height:1.3;
+ margin:25px 0 12px;text-shadow:0 0 35px rgba(232,170,189,.3)
 }
-.hero-sub{font-size:13px;letter-spacing:4px;color:var(--pink)}
-.hero-line{width:55px;height:1px;background:var(--gold);margin:30px auto}
-.hero-desc{font-size:13px;line-height:2;color:var(--muted);max-width:310px}
-.author{
-  margin-top:32px;color:var(--gold);font-size:12px;letter-spacing:1px;
-  line-height:2;
-}
+.hero-en{font-family:Georgia,serif;color:var(--pink);letter-spacing:4px;font-size:12px}
+.line{height:1px;width:55px;background:var(--gold);margin:28px auto}
+.hero p{font-size:13px;line-height:2.1;color:var(--muted);max-width:310px}
+.author{color:var(--gold);font-size:11px;letter-spacing:1px;line-height:2;margin-top:28px}
 .primary{
-  border:1px solid var(--gold);color:#26172b;
-  background:linear-gradient(120deg,#f1dcb1,#d8a9bd);
-  padding:13px 29px;border-radius:30px;font-weight:600;
-  margin-top:30px;cursor:pointer;
+ background:linear-gradient(120deg,#f1d9a9,#d9a5b9);
+ color:#25182b;border:0;border-radius:28px;padding:14px 28px;
+ margin-top:28px;font-weight:600
 }
-.section-head{text-align:center;padding:35px 5px 24px}
-.eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold)}
-.section-head h2{font-family:Georgia,"Songti SC",serif;font-size:29px;font-weight:400;margin:12px 0}
-.section-head p{font-size:12px;color:var(--muted);line-height:1.8}
+.head{text-align:center;padding:38px 5px 23px}
+.eyebrow{font-size:10px;color:var(--gold);letter-spacing:4px}
+.head h2{font-family:Georgia,"Songti SC",serif;font-size:29px;font-weight:400;margin:12px 0}
+.head p{font-size:12px;line-height:1.9;color:var(--muted)}
 .card{
-  background:linear-gradient(145deg,rgba(58,37,62,.94),rgba(34,22,42,.96));
-  border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:13px;
+ background:linear-gradient(145deg,rgba(49,37,57,.96),rgba(27,21,39,.97));
+ border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:13px
 }
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0 24px}
-.stat{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:13px;text-align:center;padding:15px 5px}
-.stat strong{display:block;color:var(--gold);font-family:Georgia,serif;font-size:24px;font-weight:400}
-.stat span{font-size:10px;color:var(--muted);letter-spacing:1px}
-.section-title{font-family:Georgia,"Songti SC",serif;color:var(--gold);font-size:20px;font-weight:400;margin:26px 0 14px}
+.card h3{font-family:Georgia,"Songti SC",serif;font-weight:400;color:var(--gold);font-size:19px;margin:4px 0 12px}
 .small{font-size:12px;line-height:1.9;color:var(--muted)}
-.gold{color:var(--gold)}
-.pink{color:var(--pink)}
+.gold{color:var(--gold)}.pink{color:var(--pink)}.green{color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0 24px}
+.stat{border:1px solid var(--line);border-radius:13px;text-align:center;padding:15px 4px;background:#ffffff08}
+.stat strong{display:block;color:var(--gold);font-family:Georgia,serif;font-size:25px;font-weight:400}
+.stat span{font-size:10px;color:var(--muted)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
 .btn{
-  border:1px solid var(--line);border-radius:22px;
-  background:rgba(255,255,255,.04);color:var(--white);
-  padding:9px 15px;font-size:12px;cursor:pointer;
+ border:1px solid var(--line);background:#ffffff08;color:var(--white);
+ border-radius:22px;padding:9px 14px;font-size:12px
 }
-.btn.gold-btn{background:var(--gold);color:#27182b;border-color:var(--gold)}
-.btn:disabled{opacity:.35;cursor:not-allowed}
-.btn-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
-.progress-wrap{height:5px;border-radius:5px;background:#49364c;overflow:hidden;margin:12px 0}
-.progress{height:100%;background:linear-gradient(90deg,var(--pink),var(--gold));width:0%;transition:width .3s}
-.map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.btn.goldbtn{background:var(--gold);color:#25182b;border-color:var(--gold)}
+.btn:disabled{opacity:.4}
+.progress{height:5px;background:#514257;border-radius:5px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--gold));width:0;transition:.3s}
+.mapgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .stop{
-  border:1px solid var(--line);border-radius:15px;padding:14px;
-  background:rgba(255,255,255,.035);cursor:pointer;min-width:0;
-  transition:.2s;
+ border:1px solid var(--line);border-radius:15px;padding:13px;
+ background:linear-gradient(145deg,#30243b,#1c1728);min-width:0
 }
 .stop:active{transform:scale(.98)}
-.stop-top{display:flex;align-items:center;gap:10px}
-.emblem{
-  width:43px;height:43px;flex-shrink:0;border-radius:50%;
-  display:grid;place-items:center;border:1px solid var(--gold);
-  color:var(--gold);font-family:Georgia,serif;font-size:19px;
-  background:radial-gradient(circle,rgba(233,206,152,.17),transparent);
+.stophead{display:flex;align-items:center;gap:10px}
+.seal{
+ width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;
+ display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:18px;
+ background:radial-gradient(circle,#e9c99022,transparent)
 }
-.stop h3{font-size:14px;margin:0 0 4px;font-weight:500}
+.stop h3{font-size:14px;font-weight:500;margin:0 0 4px}
 .stop time{font-size:10px;color:var(--muted)}
-.stop .theme{font-size:11px;color:var(--pink);margin-top:12px}
+.stop .theme{color:var(--pink);font-size:11px;margin-top:11px}
 .stop .state{font-size:10px;color:var(--gold);margin-top:7px}
-.lock{opacity:.7}
-.detail-banner{
-  text-align:center;padding:25px 12px;
-  border:1px solid var(--line);border-radius:18px;
-  background:radial-gradient(ellipse at center,rgba(237,182,201,.12),transparent 75%);
+.sectiontitle{font-family:Georgia,"Songti SC",serif;font-size:20px;font-weight:400;color:var(--gold);margin:26px 0 13px}
+.detailhero{text-align:center;padding:25px;border:1px solid var(--line);border-radius:17px;background:radial-gradient(ellipse,#e8aabd1c,transparent)}
+.detailhero .seal{margin:auto;width:62px;height:62px;font-size:25px}
+.detailhero h2{font-family:Georgia,serif;font-size:30px;font-weight:400;margin:13px 0 5px}
+.detailhero p{color:var(--pink);letter-spacing:2px;font-size:12px}
+.rowinfo{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid #ffffff12;font-size:12px}
+.rowinfo span:first-child{color:var(--muted)}
+.rowinfo span:last-child{text-align:right}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.photo{overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#17111f}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#30243b}
+.photo .caption{padding:10px;font-size:11px;line-height:1.7;color:var(--muted)}
+.photo .caption strong{display:block;color:var(--white);font-size:12px;font-weight:500}
+.quizbox{border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0;background:#ffffff05}
+.quiznum{color:var(--gold);font-size:10px;letter-spacing:2px}
+.question{font-size:14px;line-height:1.8;margin:9px 0 13px}
+.option{
+ width:100%;display:block;text-align:left;padding:12px;
+ border:1px solid var(--line);border-radius:11px;background:#ffffff06;
+ color:var(--white);margin:8px 0;font-size:12px
 }
-.detail-emblem{font-size:48px;color:var(--gold)}
-.detail-banner h2{font-family:Georgia,serif;font-size:28px;font-weight:400;margin:10px}
-.detail-banner p{color:var(--pink);font-size:12px;letter-spacing:2px}
-.info-row{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:12px}
-.info-row span:first-child{color:var(--muted)}
-.info-row span:last-child{text-align:right}
-.quiz-option{
-  display:block;width:100%;text-align:left;margin:9px 0;
-  padding:13px 14px;border:1px solid var(--line);
-  background:rgba(255,255,255,.035);color:var(--white);
-  border-radius:12px;cursor:pointer;font-size:13px;
+.option.chosen{border-color:var(--gold);background:#e9c99018}
+.option.right{border-color:var(--green)}
+.option.wrong{border-color:#df899e}
+.feedback{font-size:11px;line-height:1.8;color:var(--muted);margin-top:10px}
+.ticket{
+ position:relative;border:1px solid var(--gold);border-radius:14px;
+ padding:20px 17px;margin:15px 0;
+ background:linear-gradient(130deg,#38243d,#1b1729)
 }
-.quiz-option.selected{border-color:var(--gold);background:rgba(233,206,152,.12)}
-.quiz-option.correct{border-color:#8ac6a1}
-.quiz-option.wrong{border-color:#dc899b}
-.album-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.album-item{
-  border:1px solid var(--line);border-radius:13px;padding:12px 5px;
-  text-align:center;background:rgba(255,255,255,.035);
+.ticket:before,.ticket:after{content:"";position:absolute;width:19px;height:19px;border-radius:50%;background:var(--bg);top:50%;transform:translateY(-50%)}
+.ticket:before{left:-10px}.ticket:after{right:-10px}
+.tickettop{font-size:9px;letter-spacing:3px;color:var(--gold)}
+.ticket h2{font-family:Georgia,serif;font-size:25px;font-weight:400;margin:12px 0}
+.ticketdate{font-size:11px;color:var(--pink)}
+.ticketcode{font-size:10px;color:var(--muted);margin-top:17px;letter-spacing:2px}
+.gallerygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.badgeitem{border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center;background:#ffffff05}
+.badgeitem .seal{margin:0 auto 8px}
+.badgeitem strong{display:block;font-size:11px;font-weight:500}
+.badgeitem span{font-size:10px;color:var(--muted)}
+textarea,input,select{
+ width:100%;background:#15101e;color:var(--white);
+ border:1px solid var(--line);border-radius:12px;padding:12px;outline:none
 }
-.album-item .emblem{margin:0 auto 8px}
-.album-item strong{font-size:11px;font-weight:500;display:block}
-.album-item span{font-size:10px;color:var(--muted)}
-.diary-input{
-  width:100%;min-height:150px;resize:vertical;
-  border:1px solid var(--line);border-radius:13px;
-  background:#1b1122;color:var(--white);padding:14px;
-  font:13px/1.8 inherit;outline:none;
+textarea{min-height:125px;resize:vertical;line-height:1.8;font-size:13px}
+input,select{font-size:13px}
+textarea:focus,input:focus,select:focus{border-color:var(--gold)}
+label{font-size:11px;color:var(--muted);display:block;margin:12px 0 7px}
+.choice{display:flex;flex-wrap:wrap;gap:7px}
+.choice button{border:1px solid var(--line);background:#ffffff06;color:var(--muted);padding:8px 11px;border-radius:20px;font-size:11px}
+.choice button.on{background:var(--gold);color:#25182b}
+.notice{border-left:2px solid var(--gold);padding:10px 12px;background:#e9c9900c;color:var(--muted);font-size:11px;line-height:1.9}
+.poster{
+ padding:38px 18px;text-align:center;border:1px solid var(--gold);
+ outline:1px solid #e9c99044;outline-offset:6px;margin:14px 8px 25px;
+ background:radial-gradient(ellipse,#e8aabd20,transparent 60%),linear-gradient(150deg,#38233b,#171221)
 }
-.diary-input:focus{border-color:var(--gold)}
-.memory-poster{
-  padding:38px 20px;text-align:center;border:1px solid var(--gold);
-  border-radius:5px;outline:1px solid rgba(233,206,152,.2);
-  outline-offset:7px;margin:15px 8px 25px;
-  background:
-  radial-gradient(circle at 50% 40%,rgba(237,182,201,.16),transparent 55%),
-  linear-gradient(160deg,#39223b,#1c1224);
-}
-.memory-poster .poster-small{font-size:10px;letter-spacing:4px;color:var(--gold)}
-.memory-poster h2{font-family:Georgia,serif;font-size:36px;font-weight:400;line-height:1.5;margin:25px 0}
-.memory-poster .poster-main{font-size:12px;letter-spacing:3px;color:var(--pink)}
-.memory-poster .poster-bottom{font-size:11px;color:var(--muted);line-height:2;margin-top:35px}
-.memory-poster .poster-author{font-size:11px;color:var(--gold);letter-spacing:1px;margin-top:20px}
-footer{text-align:center;padding:35px 10px 15px;color:#8d788f;font-size:10px;line-height:2.2}
+.poster .tiny{color:var(--gold);font-size:10px;letter-spacing:4px}
+.poster h2{font-family:Georgia,serif;font-size:38px;line-height:1.5;font-weight:400;margin:25px 0}
+.poster .words{font-size:11px;letter-spacing:3px;color:var(--pink)}
+.poster .signature{font-size:11px;line-height:2;color:var(--gold);margin-top:30px}
+footer{text-align:center;color:#8f7e91;font-size:10px;line-height:2.2;padding:35px 8px 15px}
 .toast{
-  position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
-  background:#f0d9b2;color:#25162b;padding:11px 19px;
-  border-radius:25px;font-size:12px;z-index:50;
-  opacity:0;pointer-events:none;transition:.25s;
+ position:fixed;z-index:60;bottom:25px;left:50%;transform:translateX(-50%);
+ background:var(--gold);color:#25182b;border-radius:25px;padding:11px 18px;
+ font-size:12px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap
 }
 .toast.show{opacity:1}
-.back{margin:15px 0}
 @media(min-width:650px){
-  .map-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .hero{min-height:680px}
+ .mapgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .photo-grid,.gallerygrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media(max-width:360px){
-  main{padding-left:11px;padding-right:11px}
-  .map-grid{gap:8px}
-  .stop{padding:10px}
-  .emblem{width:37px;height:37px}
+@media(max-width:360px){main{padding-left:10px;padding-right:10px}.stop{padding:10px}.seal{width:37px;height:37px}}
+@media print{
+ body{background:#fff;color:#211}
+ .top,.nav,footer,.btnrow,.btn,.head{display:none!important}
+ .page{display:none!important}
+ #ending{display:block!important}
+ .poster{color:#fff;break-inside:avoid}
 }
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand">YOUTH · MEMORY TOUR</div>
-  <button class="menu-btn" onclick="toggleMenu()">☰ 目录</button>
+<header class="top">
+ <div class="logo">YOUTH MEMORY ARCHIVE</div>
+ <button onclick="toggleNav()">☰ 典藏目录</button>
 </header>
-<nav id="nav">
-  <button onclick="go('home')">首页</button>
-  <button onclick="go('map')">巡演地图</button>
-  <button onclick="go('archive')">舞台与妆造</button>
-  <button onclick="go('album')">徽章收藏</button>
-  <button onclick="go('diary')">青春日记</button>
-  <button onclick="go('ending')">最终纪念</button>
+<nav class="nav" id="nav">
+ <button onclick="go('home')">首页</button>
+ <button onclick="go('journey')">巡演地图</button>
+ <button onclick="go('lookbook')">妆造展厅</button>
+ <button onclick="go('stage')">舞台档案</button>
+ <button onclick="go('collection')">纪念票根</button>
+ <button onclick="go('diary')">观演日记</button>
+ <button onclick="go('ending')">最终纪念</button>
 </nav>
-
 <main>
+
 <section class="page active" id="home">
-  <div class="hero">
-    <div class="hero-kicker">A JOURNEY OF YOUTH</div>
-    <h1>青春为名</h1>
-    <div class="hero-sub">巡演记忆 · MEMORY TOUR</div>
-    <div class="hero-line"></div>
-    <p class="hero-desc">
-      那些灯光亮起的瞬间，那些一起唱过的歌。<br>
-      把走过的城市、舞台和心动，收藏成永远。
-    </p>
-    <div class="author">
-      CREATED BY<br>
-      微博 @麻辣公主_beryl
-    </div>
-    <button class="primary" onclick="go('map')">开启我的巡演旅程　✦</button>
+ <div class="hero">
+  <div class="hero-kicker">BY THE NAME OF YOUTH</div>
+  <h1>青春为名</h1>
+  <div class="hero-en">THE MEMORY ARCHIVE</div>
+  <div class="line"></div>
+  <p>从第一束灯光亮起，到最后一次安可。<br>把每一座城市、每一套造型、每一次心跳，<br>都留在这本青春档案里。</p>
+  <div class="author">A FAN-MADE MEMORY PROJECT<br>制作作者：微博 @麻辣公主_beryl</div>
+  <button class="primary" onclick="go('journey')">进入巡演记忆馆　✦</button>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong>15</strong><span>正式演出章节</span></div>
+  <div class="stat"><strong>74</strong><span>全巡演造型档案</span></div>
+  <div class="stat"><strong id="homeUnlocked">0</strong><span>已收藏票根</span></div>
+ </div>
+ <div class="card">
+  <div class="eyebrow">THE TOUR STORY</div>
+  <h3>一场以青春为名的旅行</h3>
+  <p class="small">从上海启程，穿过不同城市与四季，最终抵达北京收官和马来西亚特别场。它不只是一次演出，也是音乐、舞台、服装、灯光与粉丝共同留下的记忆。</p>
+  <div class="btnrow">
+   <button class="btn goldbtn" onclick="go('lookbook')">打开造型档案</button>
+   <button class="btn" onclick="go('stage')">查看舞台设计</button>
   </div>
-  <div class="stats">
-    <div class="stat"><strong>15</strong><span>正式章节</span></div>
-    <div class="stat"><strong>74</strong><span>巡演造型总档案</span></div>
-    <div class="stat"><strong id="homeCount">0</strong><span>已收藏徽章</span></div>
-  </div>
-  <div class="card">
-    <div class="eyebrow">A LITTLE NOTE</div>
-    <h3 class="section-title">写给每一个记得的人</h3>
-    <p class="small">
-      从第一座城市到最后一次谢幕，每一站都有自己的故事。
-      这不是一份官方演出档案，而是一份粉丝视角的纪念收藏。
-      让我们重新走过那些闪闪发光的日子。
-    </p>
-    <div class="btn-row"><button class="btn gold-btn" onclick="go('diary')">写下我的回忆</button></div>
-  </div>
+ </div>
+ <div class="card">
+  <div class="eyebrow">A NOTE FOR FANS</div>
+  <h3>给每一个到过现场的人</h3>
+  <p class="small">你可能记得开场前的等待，记得灯光突然熄灭的那一秒，记得全场合唱，也可能记得散场后舍不得离开的自己。</p>
+  <p class="small gold">这一次，不只回答关于陈立农的问题，也把属于你的那一场保存下来。</p>
+ </div>
+ <div class="card">
+  <div class="eyebrow">ARCHIVE SOURCES</div>
+  <h3>资料来源说明</h3>
+  <p class="small">官方工作室公开内容、演出主办方资料、公开纪录片及粉丝现场回忆。官方资料与粉丝记录分别标注。游戏为非官方粉丝向纪念作品。</p>
+  <div class="btnrow"><button class="btn" onclick="openLink('https://weibo.com/u/6539199409')">陈立农工作室微博 ↗</button></div>
+ </div>
 </section>
 
-<section class="page" id="map">
-  <div class="section-head">
-    <div class="eyebrow">THE JOURNEY</div>
-    <h2>巡演记忆地图</h2>
-    <p>点亮每一枚城市徽章，解锁属于这一站的回忆。</p>
-  </div>
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;font-size:12px">
-      <span>旅程收藏进度</span><span class="gold" id="progressText">0 / 15</span>
-    </div>
-    <div class="progress-wrap"><div class="progress" id="mapProgress"></div></div>
-    <p class="small">完成章节问答即可获得该站纪念徽章。</p>
-  </div>
-  <div class="map-grid" id="mapGrid"></div>
-  <p class="small" style="margin:20px 3px">
-    注：佛山场已取消，不计入正式演出章节。北京两场分别作为不同章节记录。
-  </p>
+<section class="page" id="journey">
+ <div class="head">
+  <div class="eyebrow">THE JOURNEY</div>
+  <h2>巡演记忆地图</h2>
+  <p>点开一张城市票根，重新走进那一晚。</p>
+ </div>
+ <div class="card">
+  <div style="display:flex;justify-content:space-between;font-size:12px"><span>我的巡演收藏进度</span><strong class="gold" id="progressLabel">0 / 15</strong></div>
+  <div class="progress"><span id="journeyProgress"></span></div>
+  <p class="small">完成章节记忆挑战，即可收藏对应票根。</p>
+ </div>
+ <div class="mapgrid" id="mapGrid"></div>
 </section>
 
 <section class="page" id="detail">
-  <button class="btn back" onclick="go('map')">← 返回巡演地图</button>
-  <div id="detailContent"></div>
+ <button class="btn" onclick="go('journey')">← 返回巡演地图</button>
+ <div id="detailContent"></div>
 </section>
 
-<section class="page" id="archive">
-  <div class="section-head">
-    <div class="eyebrow">STAGE & LOOKBOOK</div>
-    <h2>舞台与妆造档案</h2>
-    <p>记录舞台构想、灯光视觉、服装造型与巡演影像。</p>
+<section class="page" id="lookbook">
+ <div class="head">
+  <div class="eyebrow">THE LOOKBOOK</div>
+  <h2>74套青春造型</h2>
+  <p>每一次登场，都是另一种青春模样。</p>
+ </div>
+ <div class="card">
+  <h3>官方 Lookbook 典藏</h3>
+  <p class="small">陈立农工作室公开发布巡演笔记 Lookbook，提到15站次、74套全新造型。以下图片入口用于查看公开造型资料，具体服装名称和站次对应关系以官方原帖为准。</p>
+  <div class="notice">图片版权归原发布方及权利人所有。若图片服务器限制外链，可点击工作室原帖查看。</div>
+ </div>
+ <div class="photo-grid">
+  <div class="photo">
+   <img loading="lazy" src="https://wx4.sinaimg.cn/cmw960/0078xOudgy1ig4zgr6nxyj30vs7yv4qu.jpg" alt="巡演造型资料">
+   <div class="caption"><strong>LOOKBOOK · 造型档案 01</strong>工作室公开巡演造型图</div>
   </div>
-  <div class="card">
-    <div class="eyebrow">TOUR LOOKBOOK</div>
-    <h3 class="section-title">74套造型记忆</h3>
-    <p class="small">
-      据公开巡演造型档案介绍，全巡演共整理发布74套全新造型。
-      这里先建立全巡演造型收藏入口；具体到每一站的服装、发型、
-      妆容和配饰，需以对应现场照片或官方资料逐一核实。
-    </p>
+  <div class="photo">
+   <img loading="lazy" src="https://wx2.sinaimg.cn/cmw960/0078xOudgy1ig4zguey3ej30vs9e4kjr.jpg" alt="巡演造型资料">
+   <div class="caption"><strong>LOOKBOOK · 造型档案 02</strong>舞台造型记录</div>
   </div>
-  <h3 class="section-title">巡演舞台视觉关键词</h3>
-  <div class="card">
-    <div class="info-row"><span>舞台形式</span><span>360度环绕式四面台</span></div>
-    <div class="info-row"><span>舞台结构</span><span>动态升降平台</span></div>
-    <div class="info-row"><span>视觉屏幕</span><span>LED地屏与悬吊屏幕</span></div>
-    <div class="info-row"><span>灯光设计</span><span>舞台灯光联动视觉</span></div>
-    <p class="small">以上为巡演整体舞台设计线索，不代表每一站均采用完全相同的配置。</p>
+  <div class="photo">
+   <img loading="lazy" src="https://wx3.sinaimg.cn/cmw960/0078xOudgy1ig4zgxphqwj30vs9j2npj.jpg" alt="巡演造型资料">
+   <div class="caption"><strong>LOOKBOOK · 造型档案 03</strong>巡演视觉造型</div>
   </div>
-  <h3 class="section-title">分站舞台与妆造记录</h3>
-  <div id="archiveList"></div>
-  <div class="card">
-    <h3 class="section-title">影像资料入口</h3>
-    <p class="small">官方纪录片：《青春为名》巡回演唱会纪录片，共5集。</p>
-    <div class="btn-row">
-      <button class="btn gold-btn" onclick="openUrl('https://www.bilibili.com/bangumi/media/md25062805')">观看官方纪录片 ↗</button>
-      <button class="btn" onclick="openUrl('https://www.youtube.com/watch?v=WD1OBdmmTAI')">《赶路人》Live MV ↗</button>
-      <button class="btn" onclick="openUrl('https://www.youtube.com/watch?v=AO-V6A3SnDA')">《青春为名》MV ↗</button>
-    </div>
+  <div class="photo">
+   <img loading="lazy" src="https://wx4.sinaimg.cn/cmw960/0078xOudgy1ig4zgney3pj30vsa7x1l4.jpg" alt="巡演造型资料">
+   <div class="caption"><strong>LOOKBOOK · 造型档案 04</strong>全巡演造型收藏</div>
   </div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h3>妆造细节观察手册</h3>
+  <p class="small">为了避免把不同场次的造型张冠李戴，这里设置了粉丝观察档案。你可以打开工作室原帖，对照发型、妆容、服装廓形和配饰，记录自己最喜欢的造型。</p>
+  <div class="rowinfo"><span>观察维度一</span><span>发型与发色</span></div>
+  <div class="rowinfo"><span>观察维度二</span><span>舞台妆容与眉眼</span></div>
+  <div class="rowinfo"><span>观察维度三</span><span>服装廓形与材质</span></div>
+  <div class="rowinfo"><span>观察维度四</span><span>配饰与舞台细节</span></div>
+  <div class="btnrow"><button class="btn goldbtn" onclick="openLink('https://weibo.com/2/detail/5332528169746897')">打开工作室造型原帖 ↗</button></div>
+ </div>
+ <div class="card">
+  <h3>特别档案 · 卸妆卸装</h3>
+  <p class="small">南京站《WE / ME》纪录片预告，以“卸下妆容，我不会变”为主题，记录舞台妆造之外的后台时刻。</p>
+  <div class="photo">
+   <img loading="lazy" src="https://wx3.sinaimg.cn/middle/0078xOudgy1icdmhesxcej34by2fqu0x.jpg" alt="南京站纪录片预告">
+   <div class="caption"><strong>WE / ME · 南京站</strong>卸妆卸装特别档案</div>
+  </div>
+  <div class="btnrow"><button class="btn goldbtn" onclick="openLink('https://www.sina.cn/news/detail/5290080840974777.html')">查看相关公开内容 ↗</button></div>
+ </div>
 </section>
 
-<section class="page" id="album">
-  <div class="section-head">
-    <div class="eyebrow">MY COLLECTION</div>
-    <h2>青春徽章收藏册</h2>
-    <p>每完成一站，就把那份记忆收进收藏册。</p>
+<section class="page" id="stage">
+ <div class="head">
+  <div class="eyebrow">STAGE DESIGN ARCHIVE</div>
+  <h2>舞台与光影档案</h2>
+  <p>不只是站在舞台上，而是让整个空间成为演出的一部分。</p>
+ </div>
+ <div class="card">
+  <h3>环绕式沉浸舞台</h3>
+  <p class="small">公开巡演资料介绍，本次巡演采用环绕式沉浸舞台设计，通过空间造型、灯光和视觉呈现，让观众从不同方向感受现场。</p>
+  <div class="rowinfo"><span>舞台形式</span><span>环绕式沉浸舞台</span></div>
+  <div class="rowinfo"><span>空间视觉</span><span>场景化舞台美术</span></div>
+  <div class="rowinfo"><span>观看体验</span><span>多方向舞台视角</span></div>
+  <div class="rowinfo"><span>行业荣誉</span><span>MUSE设计奖铂金奖</span></div>
+  <div class="btnrow"><button class="btn goldbtn" onclick="openLink('https://ime.co/blog/tour/%E9%99%88%E7%AB%8B%E5%86%9C%E3%80%8A%E9%9D%92%E6%98%A5%E4%B8%BA%E5%90%8D%E3%80%8B2026-%E6%BC%94%E5%94%B1%E4%BC%9A-%E9%A9%AC%E6%9D%A5%E8%A5%BF%E4%BA%9A%E7%89%B9%E5%88%AB%E5%9C%BA-chen-li-nong-by-the/')">查看主办方舞台介绍 ↗</button></div>
+ </div>
+ <div class="card">
+  <h3>舞台章节 · 五种音乐情绪</h3>
+  <p class="small">将巡演体验拆分为不同音乐情绪，方便粉丝回忆整场演出的节奏变化。</p>
+  <div class="rowinfo"><span>01</span><span>流行民谣 · 温柔叙事</span></div>
+  <div class="rowinfo"><span>02</span><span>燃爆舞曲 · 节奏释放</span></div>
+  <div class="rowinfo"><span>03</span><span>甜蜜情歌 · 青春悸动</span></div>
+  <div class="rowinfo"><span>04</span><span>爱恋情歌 · 情绪沉淀</span></div>
+  <div class="rowinfo"><span>05</span><span>青春摇滚 · 全场沸腾</span></div>
+ </div>
+ <div class="card">
+  <h3>幕后纪录片入口</h3>
+  <p class="small">官方纪录片共5集，适合重新回顾巡演筹备、练习与演出期的台前幕后。</p>
+  <div class="btnrow">
+   <button class="btn goldbtn" onclick="openLink('https://www.bilibili.com/bangumi/media/md25062805')">观看巡演纪录片 ↗</button>
+   <button class="btn" onclick="openLink('https://weibo.com/6539199409/5147347950240035')">工作室舞台资料 ↗</button>
   </div>
-  <div class="card">
-    <div style="display:flex;justify-content:space-between">
-      <span class="small">已获得徽章</span><strong class="gold" id="albumCount">0 / 15</strong>
-    </div>
-    <div class="progress-wrap"><div class="progress" id="albumProgress"></div></div>
-  </div>
-  <div class="album-grid" id="albumGrid"></div>
+ </div>
+</section>
+
+<section class="page" id="collection">
+ <div class="head">
+  <div class="eyebrow">MY TICKET COLLECTION</div>
+  <h2>我的巡演纪念票根</h2>
+  <p>完成章节挑战，把每一次相遇收藏起来。</p>
+ </div>
+ <div class="card">
+  <div style="display:flex;justify-content:space-between"><span class="small">已收藏票根</span><strong class="gold" id="ticketCount">0 / 15</strong></div>
+  <div class="progress"><span id="ticketProgress"></span></div>
+ </div>
+ <div class="gallerygrid" id="ticketGrid"></div>
 </section>
 
 <section class="page" id="diary">
-  <div class="section-head">
-    <div class="eyebrow">MY YOUTH DIARY</div>
-    <h2>青春日记</h2>
-    <p>把没有说出口的话，留在这里。</p>
+ <div class="head">
+  <div class="eyebrow">MY CONCERT DIARY</div>
+  <h2>我的观演日记</h2>
+  <p>有些记忆不属于任何档案，只属于你。</p>
+ </div>
+ <div class="card">
+  <h3>写下你的现场记忆</h3>
+  <label>你去过哪一场？</label>
+  <select id="diaryShow"><option value="">选择一场演出</option></select>
+  <label>你当时坐在哪个区域？</label>
+  <div class="choice" id="seatChoices">
+   <button onclick="choose(this,'seat','内场')">内场</button>
+   <button onclick="choose(this,'seat','看台')">看台</button>
+   <button onclick="choose(this,'seat','VIP区域')">VIP区域</button>
+   <button onclick="choose(this,'seat','线上观看')">线上观看</button>
+   <button onclick="choose(this,'seat','没有到场')">没有到场</button>
   </div>
-  <div class="card">
-    <label class="small" for="diaryText">这一刻，你最想记住什么？</label>
-    <textarea id="diaryText" class="diary-input" placeholder="写下你的巡演回忆、喜欢的舞台、某句歌词，或想对青春说的话……"></textarea>
-    <div class="btn-row">
-      <button class="btn gold-btn" onclick="saveDiary()">保存这份回忆</button>
-      <button class="btn" onclick="loadDiary()">读取已保存日记</button>
-    </div>
-    <p class="small" id="diaryStatus">日记保存在当前设备的浏览器中。</p>
+  <label>最难忘的瞬间</label>
+  <div class="choice" id="momentChoices">
+   <button onclick="choose(this,'moment','开场')">开场</button>
+   <button onclick="choose(this,'moment','全场合唱')">全场合唱</button>
+   <button onclick="choose(this,'moment','舞台互动')">舞台互动</button>
+   <button onclick="choose(this,'moment','安可')">安可</button>
+   <button onclick="choose(this,'moment','散场')">散场</button>
   </div>
+  <label>写给那一晚的自己</label>
+  <textarea id="diaryText" placeholder="还记得灯光亮起来的那一刻吗？你听见了什么，看见了什么，又为什么一直记得那一晚？"></textarea>
+  <div class="btnrow"><button class="btn goldbtn" onclick="saveDiary()">保存这份记忆</button></div>
+  <p class="small" id="diaryStatus">内容只保存在当前设备浏览器中。</p>
+ </div>
+ <div class="card">
+  <h3>我的回忆记录</h3>
+  <div id="diaryList" class="small">还没有保存日记。</div>
+ </div>
 </section>
 
 <section class="page" id="ending">
-  <div class="section-head">
-    <div class="eyebrow">FOREVER YOUTH</div>
-    <h2>最终纪念</h2>
-    <p>旅程有终点，回忆没有。</p>
+ <div class="head">
+  <div class="eyebrow">FOREVER YOUTH</div>
+  <h2>最终纪念</h2>
+  <p>把走过的路，变成永远珍藏的故事。</p>
+ </div>
+ <div class="poster" id="poster">
+  <div class="tiny">BY THE NAME OF YOUTH</div>
+  <h2>青春为名<br>记忆为证</h2>
+  <div class="words">FOREVER YOUTH · MEMORY TOUR</div>
+  <div class="line"></div>
+  <p class="small">从上海的初见，到北京的收官，<br>再到云顶夏夜里的特别记忆。</p>
+  <div class="signature">CREATED BY @麻辣公主_beryl<br>微博 · 麻辣公主_beryl</div>
+ </div>
+ <div class="card">
+  <h3>我的青春为名收藏报告</h3>
+  <div class="rowinfo"><span>已解锁票根</span><strong class="gold" id="endCount">0 / 15</strong></div>
+  <div class="rowinfo"><span>完成度</span><strong class="gold" id="endPercent">0%</strong></div>
+  <div class="rowinfo"><span>已保存日记</span><strong class="gold" id="endDiary">0</strong></div>
+  <div class="btnrow">
+   <button class="btn goldbtn" onclick="window.print()">打印 / 保存纪念海报</button>
+   <button class="btn" onclick="go('journey')">继续巡演旅程</button>
   </div>
-  <div class="memory-poster" id="poster">
-    <div class="poster-small">YOUTH · MEMORY TOUR</div>
-    <h2>青春为名<br>记忆为证</h2>
-    <div class="poster-main">FOREVER YOUTH · MEMORY TOUR</div>
-    <div class="hero-line"></div>
-    <p class="small">谢谢你，让那些瞬间成为永远。</p>
-    <div class="poster-bottom">
-      一路走过的城市<br>
-      一起听过的歌<br>
-      一直珍藏的青春
-    </div>
-    <div class="poster-author">
-      CREATED BY @麻辣公主_beryl<br>
-      微博 · 麻辣公主_beryl
-    </div>
-  </div>
-  <div class="card">
-    <h3 class="section-title">我的巡演纪念记录</h3>
-    <div class="info-row"><span>已解锁章节</span><strong id="endingCount" class="gold">0 / 15</strong></div>
-    <div class="info-row"><span>收藏完成度</span><strong id="endingPercent" class="gold">0%</strong></div>
-    <p class="small">愿你一直保有热爱，也一直记得那个闪闪发光的自己。</p>
-    <div class="btn-row">
-      <button class="btn gold-btn" onclick="window.print()">打印 / 保存纪念海报</button>
-      <button class="btn" onclick="go('map')">继续收集徽章</button>
-    </div>
-  </div>
+ </div>
 </section>
 
 <footer>
-  青春为名 · 非官方粉丝向互动纪念游戏<br>
-  <span style="color:#e9ce98;font-size:13px">游戏策划与制作：微博 @麻辣公主_beryl</span><br>
-  艺人、演出影像与妆造照片版权归原权利人所有。<br>
-  本游戏不代表陈立农本人或其工作室。
+ 青春为名 · 非官方粉丝向互动纪念游戏<br>
+ <span style="color:#e9c990;font-size:13px">游戏策划与制作：微博 @麻辣公主_beryl</span><br>
+ 艺人、演出影像与妆造照片版权归原权利人所有。<br>
+ 本游戏不代表陈立农本人或其工作室。
 </footer>
 </main>
 <div class="toast" id="toast"></div>
 
 <script>
-const shows = [
- {id:1,city:"上海",date:"2024-12-28",theme:"青春秘语",symbol:"沪",tag:"巡演启程",question:"上海站是这段巡演旅程中的哪一个重要节点？",options:["巡演首场","巡演收官","海外特别场"],answer:0,explain:"上海站是《青春为名》巡演的启程篇章。"},
- {id:2,city:"广州",date:"2025-02-22",theme:"青春约定",symbol:"穗",tag:"玫瑰花船视觉线索",question:"广州站现场视觉中，有哪一项受到粉丝特别关注？",options:["地屏升起的玫瑰花船","雪山瀑布","复古火车"],answer:0,explain:"广州站有地屏升起玫瑰花船的视觉记录，呼应《小王子》意象。"},
- {id:3,city:"武汉",date:"2025-03-16",theme:"青春气息",symbol:"汉",tag:"四面台视觉线索",question:"武汉站的舞台视觉资料中，出现了哪种设计线索？",options:["无柱四面台与悬浮冰屏","水上圆形舞台","露天古堡舞台"],answer:0,explain:"武汉站资料中有无柱四面台、悬浮冰屏和环形地屏等视觉线索。"},
- {id:4,city:"北京",date:"2025-06-21",theme:"青春续写",symbol:"京",tag:"北京篇章 · 第一场",question:"这一章节记录的是北京站的哪一天？",options:["2025年6月21日","2026年6月27日","2025年8月22日"],answer:0,explain:"这是北京的第一场章节，和后续收官场分别记录。"},
- {id:5,city:"宁波",date:"2025-07-19",theme:"青春延续",symbol:"甬",tag:"夏日篇章",question:"宁波站的巡演主题名称是什么？",options:["青春延续","青春存档","青春惊喜"],answer:0,explain:"宁波站主题为「青春延续」。"},
- {id:6,city:"深圳",date:"2025-08-22",theme:"青春盛放",symbol:"深",tag:"盛放篇章",question:"深圳站对应的主题名称是什么？",options:["青春盛放","青春同行","青春希望"],answer:0,explain:"深圳站主题为「青春盛放」。"},
- {id:7,city:"重庆",date:"2025-10-03",theme:"青春相贺",symbol:"渝",tag:"生日特别记忆",question:"重庆站的演出日期是？",options:["2025年10月3日","2025年11月22日","2026年1月31日"],answer:0,explain:"重庆站于2025年10月3日举行，主题为「青春相贺」。"},
- {id:8,city:"泉州",date:"2025-11-22",theme:"青春思念",symbol:"泉",tag:"思念篇章",question:"泉州站的主题名称是什么？",options:["青春思念","青春可期","青春秘语"],answer:0,explain:"泉州站主题为「青春思念」。"},
- {id:9,city:"合肥",date:"2025-12-27",theme:"青春同行",symbol:"庐",tag:"年末篇章",question:"合肥站对应哪一个主题？",options:["青春同行","青春存档","青春约定"],answer:0,explain:"合肥站主题为「青春同行」。"},
- {id:10,city:"成都",date:"2026-01-31",theme:"青春希望",symbol:"蓉",tag:"卧室场景视觉线索",question:"成都站的现场视觉记录中，出现了哪种场景线索？",options:["卧室场景","海底隧道","古典图书馆"],answer:0,explain:"成都站有卧室场景的视觉记录。"},
- {id:11,city:"南京",date:"2026-03-21",theme:"青春可期",symbol:"宁",tag:"春日篇章",question:"南京站的主题名称是什么？",options:["青春可期","青春新章","青春收官"],answer:0,explain:"南京站主题为「青春可期」。"},
- {id:12,city:"大连",date:"2026-04-25",theme:"青春新章",symbol:"连",tag:"新章篇章",question:"大连站对应的主题名称是什么？",options:["青春新章","青春相贺","青春延续"],answer:0,explain:"大连站主题为「青春新章」。"},
- {id:13,city:"澳门",date:"2026-05-16",theme:"青春存档",symbol:"澳",tag:"特别篇章",question:"澳门站的主题名称是什么？",options:["青春存档","青春希望","青春同行"],answer:0,explain:"澳门站主题为「青春存档」。"},
- {id:14,city:"北京",date:"2026-06-27",theme:"青春收官",symbol:"京",tag:"北京收官场",question:"北京收官章节的日期是？",options:["2026年6月27日","2025年6月21日","2026年8月1日"],answer:0,explain:"这一天记录的是北京收官篇章，与2025年的北京场分别收藏。"},
- {id:15,city:"马来西亚·云顶",date:"2026-08-01",theme:"青春惊喜",symbol:"云",tag:"海外特别场",question:"巡演特别场的海外地点是？",options:["马来西亚云顶","新加坡滨海湾","日本东京"],answer:0,explain:"最后一枚徽章记录马来西亚云顶特别场。"}
+const shows=[
+{id:1,city:"上海",date:"2024-12-28",theme:"青春秘语",symbol:"沪",tag:"巡演启程",questions:[
+["上海站是这段巡演旅程中的哪个重要节点？",["巡演首场","巡演收官","海外特别场"],0,"上海站是这段巡演旅程的启程篇章。"],
+["如果你在首场现场，最值得收藏的是什么？",["第一次听见全场合唱的瞬间","最后一站的票根","海外场的纪念物"],0,"首场的意义在于第一次共同开启这段旅程。"],
+["演唱会开始前，最让人期待的时刻是什么？",["场馆灯光逐渐暗下","散场后离开","第二天起床"],0,"灯光暗下、音乐即将响起的那一刻，是很多观众的共同记忆。"]
+]},
+{id:2,city:"广州",date:"2025-02-22",theme:"青春约定",symbol:"穗",tag:"玫瑰花船视觉线索",questions:[
+["广州站现场视觉中，有哪项受到粉丝关注？",["地屏升起的玫瑰花船","雪山瀑布","复古火车"],0,"广州站有地屏升起玫瑰花船的视觉记录，呼应《小王子》意象。"],
+["玫瑰在《小王子》的故事里常让人联想到什么？",["珍惜与独一无二","比赛名次","旅行路线"],0,"玫瑰常被理解为珍惜、陪伴与独一无二的情感象征。"],
+["如果要给这一站留下一张照片，你会选什么？",["舞台整体视觉","空白场馆","停车场"],0,"舞台视觉是现场回忆的重要组成部分。"]
+]},
+{id:3,city:"武汉",date:"2025-03-16",theme:"青春气息",symbol:"汉",tag:"四面台视觉线索",questions:[
+["武汉站资料中出现了哪种舞台设计线索？",["无柱四面台与悬浮冰屏","水上圆形舞台","露天古堡舞台"],0,"武汉站资料中有无柱四面台、悬浮冰屏和环形地屏等视觉线索。"],
+["四面台设计带来的观演特点是什么？",["不同方向都能感受舞台","只能从正面观看","完全没有灯光"],0,"四面台让舞台与观众的关系更具环绕感。"],
+["现场灯光变化最容易带来什么感受？",["音乐情绪被放大","演出自动暂停","观众听不到音乐"],0,"灯光与音乐配合，可以加强现场情绪。"]
+]},
+{id:4,city:"北京",date:"2025-06-21",theme:"青春续写",symbol:"京",tag:"北京篇章 · 第一场",questions:[
+["这一章节记录的是北京站的哪一天？",["2025年6月21日","2026年6月27日","2025年8月22日"],0,"这是北京的第一场章节，与后续收官场分别记录。"],
+["如果你在北京现场，最想保留哪一种纪念？",["实体票根与现场照片","无关城市的门票","空白日历"],0,"票根和现场照片是观演记忆的常见载体。"],
+["两次北京章节为什么要分开收藏？",["它们是不同日期的演出","它们是同一张票","其中一场是佛山"],0,"两场北京演出日期不同，应该分别记录。"]
+]},
+{id:5,city:"宁波",date:"2025-07-19",theme:"青春延续",symbol:"甬",tag:"夏日篇章",questions:[
+["宁波站的巡演主题名称是什么？",["青春延续","青春存档","青春惊喜"],0,"宁波站主题为「青春延续」。"],
+["夏日演出后，最容易留下什么记忆？",["散场后的夜风与回程","冬日雪景","清晨上课"],0,"每位观众的个人回忆不同，这是一道观演代入题。"],
+["如果给宁波站写一个关键词，你会选什么？",["延续","结束","遗忘"],0,"「延续」是宁波站的主题关键词。"]
+]},
+{id:6,city:"深圳",date:"2025-08-22",theme:"青春盛放",symbol:"深",tag:"盛放篇章",questions:[
+["深圳站对应的主题名称是什么？",["青春盛放","青春同行","青春希望"],0,"深圳站主题为「青春盛放」。"],
+["现场观众最容易在哪个时刻一起挥动应援物？",["合唱或互动时","离开场馆后","演出前一天"],0,"不同粉丝的应援方式不同，合唱和互动常是集体记忆。"],
+["盛放这个词更接近哪一种情绪？",["热烈绽放","悄悄结束","完全沉默"],0,"盛放代表热烈与绽放。"]
+]},
+{id:7,city:"重庆",date:"2025-10-03",theme:"青春相贺",symbol:"渝",tag:"生日特别记忆",questions:[
+["重庆站的演出日期是？",["2025年10月3日","2025年11月22日","2026年1月31日"],0,"重庆站于2025年10月3日举行。"],
+["重庆站主题是什么？",["青春相贺","青春思念","青春收官"],0,"重庆站主题为「青春相贺」。"],
+["演出中粉丝共同庆祝的氛围，最适合用哪个词形容？",["相贺","告别","等待"],0,"「相贺」是这一站的主题。"]
+]},
+{id:8,city:"泉州",date:"2025-11-22",theme:"青春思念",symbol:"泉",tag:"思念篇章",questions:[
+["泉州站的主题名称是什么？",["青春思念","青春可期","青春秘语"],0,"泉州站主题为「青春思念」。"],
+["演出结束后仍然反复回想某个瞬间，这种感觉是什么？",["舍不得与思念","完全忘记","没有参与"],0,"思念也是演唱会结束后常见的情绪。"],
+["给这一站留下的关键词是什么？",["思念","收官","启程"],0,"泉州站主题为「青春思念」。"]
+]},
+{id:9,city:"合肥",date:"2025-12-27",theme:"青春同行",symbol:"庐",tag:"年末篇章",questions:[
+["合肥站对应哪一个主题？",["青春同行","青春存档","青春约定"],0,"合肥站主题为「青春同行」。"],
+["年末回顾一整年的巡演，最适合收藏什么？",["一路同行的回忆","无关的天气预报","空白清单"],0,"这一站可以作为年末回忆的收藏节点。"],
+["同行最接近哪种情感？",["陪伴与共同经历","独自离开","互不认识"],0,"「同行」强调陪伴与共同经历。"]
+]},
+{id:10,city:"成都",date:"2026-01-31",theme:"青春希望",symbol:"蓉",tag:"卧室场景视觉线索",questions:[
+["成都站现场视觉记录中出现了哪种场景？",["卧室场景","海底隧道","古典图书馆"],0,"成都站有卧室场景的视觉记录。"],
+["成都站的主题名称是什么？",["青春希望","青春可期","青春新章"],0,"成都站主题为「青春希望」。"],
+["舞台场景化设计的作用是什么？",["让歌曲有更具体的画面","让观众无法观看","替代现场音乐"],0,"场景化设计能帮助观众进入歌曲情境。"]
+]},
+{id:11,city:"南京",date:"2026-03-21",theme:"青春可期",symbol:"宁",tag:"春日篇章",questions:[
+["南京站的主题名称是什么？",["青春可期","青春新章","青春收官"],0,"南京站主题为「青春可期」。"],
+["南京站还有哪一个特别档案值得关注？",["卸妆卸装纪录片内容","佛山场完整演出","虚构的海外场"],0,"南京站相关的卸妆卸装幕后内容值得收藏。"],
+["舞台之外的后台纪录片能让粉丝看到什么？",["演出之外的真实工作状态","只有舞台灯光","完全没有幕后内容"],0,"后台纪录片可以补充舞台之外的视角。"]
+]},
+{id:12,city:"大连",date:"2026-04-25",theme:"青春新章",symbol:"连",tag:"新章篇章",questions:[
+["大连站对应的主题是什么？",["青春新章","青春相贺","青春延续"],0,"大连站主题为「青春新章」。"],
+["新章更适合用哪种情绪来形容？",["开启新的记忆","回到起点","停止记录"],0,"新章代表新的篇章与记忆。"],
+["如果你在现场，最想留下什么？",["舞台与自己的合照","无关的购物清单","空白照片"],0,"这是一道个人回忆题，没有唯一的观演体验。"]
+]},
+{id:13,city:"澳门",date:"2026-05-16",theme:"青春存档",symbol:"澳",tag:"特别篇章",questions:[
+["澳门站的主题名称是什么？",["青春存档","青春希望","青春同行"],0,"澳门站主题为「青春存档」。"],
+["存档这个词在这款游戏里意味着什么？",["把当时的回忆保存下来","删除所有照片","忘记演出"],0,"这一站象征着把记忆认真保存。"],
+["现场粉丝的应援记录属于哪种资料？",["粉丝现场记录","官方舞台设计奖项","演出合同"],0,"粉丝应援记录应与官方资料区分标注。"]
+]},
+{id:14,city:"北京",date:"2026-06-27",theme:"青春收官",symbol:"京",tag:"北京收官场",questions:[
+["北京收官章节的日期是？",["2026年6月27日","2025年6月21日","2026年8月1日"],0,"这是北京收官篇章，与2025年的北京场分别收藏。"],
+["收官场最特别的意义是什么？",["为巡演阶段留下纪念","巡演第一次启程","海外特别场"],0,"收官代表一个阶段的结束与记忆的保存。"],
+["当最后一首歌结束，你最可能想做什么？",["再看一眼舞台","马上忘记","删除所有照片"],0,"这是给现场观众的情绪代入题。"]
+]},
+{id:15,city:"马来西亚·云顶",date:"2026-08-01",theme:"青春惊喜",symbol:"云",tag:"海外特别场",questions:[
+["巡演特别场的海外地点是？",["马来西亚云顶","新加坡滨海湾","日本东京"],0,"特别场地点为马来西亚云顶。"],
+["这一站对应的主题名称是什么？",["青春惊喜","青春思念","青春秘语"],0,"马来西亚云顶特别场主题为「青春惊喜」。"],
+["为什么海外特别场也值得单独收藏？",["它是旅程中的特别篇章","它与巡演无关","它没有观众"],0,"特别场是巡演记忆中的独立篇章。"]
+]}
 ];
 
-const stageNotes = {
-  1:"首场启程记录。可继续补充上海站现场舞台、服装和发型的原始影像。",
-  2:"已知视觉线索：地屏升起玫瑰花船，呼应《小王子》。单场完整妆造清单待核实。",
-  3:"已知视觉线索：无柱四面台、悬浮冰屏、环形地屏。妆造细节待核实。",
-  4:"北京站第一场。建议补充现场舞台全景与当日造型照片。",
-  5:"宁波站造型和舞台细节待补充可靠现场资料。",
-  6:"深圳站造型和舞台细节待补充可靠现场资料。",
-  7:"重庆站主题为青春相贺。生日场相关舞台和互动影像可继续整理。",
-  8:"泉州站舞台与妆造细节待核实。",
-  9:"合肥站现场影像可作为资料整理入口。",
-  10:"已知视觉线索：卧室场景。具体造型请以现场照片核实。",
-  11:"南京站舞台与妆造细节待核实。",
-  12:"大连站舞台与妆造细节待核实。",
-  13:"澳门站舞台与妆造细节待核实。",
-  14:"北京收官场。建议补充收官舞台全景和当日造型照片。",
-  15:"马来西亚云顶特别场。舞台与妆造细节待核实。"
+const stageNotes={
+1:"巡演启程篇章。可继续补充上海站现场舞台、服装和发型的原始影像。",
+2:"已知视觉线索：地屏升起玫瑰花船，呼应《小王子》。单场完整妆造清单待核实。",
+3:"已知视觉线索：无柱四面台、悬浮冰屏、环形地屏。妆造细节待核实。",
+4:"北京站第一场。建议补充现场舞台全景与当日造型照片。",
+5:"宁波站造型和舞台细节待补充可靠现场资料。",
+6:"深圳站造型和舞台细节待补充可靠现场资料。",
+7:"重庆站主题为青春相贺。生日场相关舞台和互动影像可继续整理。",
+8:"泉州站舞台与妆造细节待核实。",
+9:"合肥站现场影像可作为资料整理入口。",
+10:"已知视觉线索：卧室场景。具体造型请以现场照片核实。",
+11:"南京站可继续补充卸妆卸装幕后内容。",
+12:"大连站舞台与妆造细节待核实。",
+13:"澳门站舞台与妆造细节待核实。",
+14:"北京收官场。建议补充收官舞台全景和当日造型照片。",
+15:"马来西亚云顶特别场。舞台与妆造细节待核实。"
 };
 
-let currentShow = 1;
-let quizAnswered = false;
-let unlocked = JSON.parse(localStorage.getItem("youth_unlocked") || "[]");
+let currentShow=1;
+let unlocked=JSON.parse(localStorage.getItem("youth51_unlocked")||"[]");
+let diaryEntries=JSON.parse(localStorage.getItem("youth51_diary")||"[]");
+let selectedSeat="";
+let selectedMoment="";
+let quizPosition=0;
+let quizScore=0;
+let quizLocked=false;
 
-function saveUnlocked(){
-  localStorage.setItem("youth_unlocked",JSON.stringify(unlocked));
-}
-function toggleMenu(){
-  document.getElementById("nav").classList.toggle("open");
-}
-function go(page){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  const target=document.getElementById(page);
-  if(target)target.classList.add("active");
-  document.getElementById("nav").classList.remove("open");
-  window.scrollTo({top:0,behavior:"smooth"});
-  if(page==="map")renderMap();
-  if(page==="album")renderAlbum();
-  if(page==="archive")renderArchive();
-  if(page==="ending")renderEnding();
-  if(page==="home")updateHome();
-}
+function toggleNav(){document.getElementById("nav").classList.toggle("show")}
+function openLink(url){window.open(url,"_blank","noopener,noreferrer")}
 function toast(msg){
-  const el=document.getElementById("toast");
-  el.textContent=msg;el.classList.add("show");
-  setTimeout(()=>el.classList.remove("show"),2100);
+ const el=document.getElementById("toast");
+ el.textContent=msg;el.classList.add("show");
+ setTimeout(()=>el.classList.remove("show"),2100);
 }
-function openUrl(url){window.open(url,"_blank","noopener,noreferrer")}
+function go(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const target=document.getElementById(id);
+ if(target)target.classList.add("active");
+ document.getElementById("nav").classList.remove("show");
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="journey")renderMap();
+ if(id==="collection")renderTickets();
+ if(id==="diary"){renderDiaryList()}
+ if(id==="ending")renderEnding();
+ if(id==="home")updateHome();
+}
+function saveProgress(){
+ localStorage.setItem("youth51_unlocked",JSON.stringify(unlocked));
+}
 function renderMap(){
-  const grid=document.getElementById("mapGrid");
-  grid.innerHTML=shows.map(s=>{
-    const done=unlocked.includes(s.id);
-    return `<div class="stop ${done?"":"lock"}" onclick="openShow(${s.id})">
-      <div class="stop-top">
-        <div class="emblem">${s.symbol}</div>
-        <div><h3>${s.city}</h3><time>${s.date}</time></div>
-      </div>
-      <div class="theme">${s.theme}</div>
-      <div class="state">${done?"✦ 已收藏徽章":"◇ 点击进入章节"}</div>
-    </div>`;
-  }).join("");
-  const n=unlocked.length;
-  document.getElementById("progressText").textContent=n+" / 15";
-  document.getElementById("mapProgress").style.width=(n/15*100)+"%";
+ document.getElementById("mapGrid").innerHTML=shows.map(s=>{
+  const done=unlocked.includes(s.id);
+  return `<div class="stop" onclick="openShow(${s.id})">
+   <div class="stophead">
+    <div class="seal">${s.symbol}</div>
+    <div><h3>${s.city}</h3><time>${s.date}</time></div>
+   </div>
+   <div class="theme">${s.theme}</div>
+   <div class="state">${done?"✦ 已收藏纪念票根":"◇ 点击进入章节"}</div>
+  </div>`;
+ }).join("");
+ const n=unlocked.length;
+ document.getElementById("progressLabel").textContent=n+" / 15";
+ document.getElementById("journeyProgress").style.width=(n/15*100)+"%";
 }
 function openShow(id){
-  currentShow=id;quizAnswered=false;
-  const s=shows.find(x=>x.id===id);
-  const done=unlocked.includes(id);
-  document.getElementById("detailContent").innerHTML=`
-    <div class="detail-banner">
-      <div class="detail-emblem">${s.symbol}</div>
-      <h2>${s.city}</h2><p>${s.theme}</p>
-      <div class="small">${s.date} · ${s.tag}</div>
-    </div>
-    <h3 class="section-title">这一站的记忆</h3>
-    <div class="card">
-      <p class="small">欢迎来到${s.city}篇章。每座城市都有自己的故事，每一场演出都值得被认真收藏。</p>
-      <div class="info-row"><span>巡演日期</span><span>${s.date}</span></div>
-      <div class="info-row"><span>章节主题</span><span>${s.theme}</span></div>
-      <div class="info-row"><span>纪念关键词</span><span>${s.tag}</span></div>
-    </div>
-    <h3 class="section-title">舞台与妆造线索</h3>
-    <div class="card"><p class="small">${stageNotes[id]}</p>
-      <p class="small">注意：未找到可核实的单场照片或资料时，不将推测写成事实。</p>
-    </div>
-    <h3 class="section-title">记忆问答 · 解锁徽章</h3>
-    <div class="card">
-      <p style="font-size:14px;line-height:1.8">${s.question}</p>
-      <div id="quizOptions">${s.options.map((o,i)=>`<button class="quiz-option" onclick="answerQuiz(${i})">${["A","B","C"][i]} · ${o}</button>`).join("")}</div>
-      <div id="quizFeedback" class="small" style="margin-top:12px"></div>
-      <div class="btn-row"><button id="nextQuiz" class="btn gold-btn" style="display:none" onclick="nextShow()">继续下一站 →</button>
-      ${done?'<span class="gold small">✦ 已获得本章徽章</span>':""}</div>
-    </div>
-    <h3 class="section-title">现场影像资料</h3>
-    <div class="card">
-      <p class="small">可在视频平台搜索「陈立农 ${s.city} 青春为名 巡演」，优先选择官方发布或标注原作者的现场记录。</p>
-      <div class="btn-row"><button class="btn" onclick="openUrl('https://search.bilibili.com/all?keyword='+encodeURIComponent('陈立农 '+s.city+' 青春为名 巡演'))">搜索本场影像 ↗</button></div>
-    </div>`;
-  go("detail");
+ currentShow=id;quizPosition=0;quizScore=0;quizLocked=false;
+ const s=shows.find(x=>x.id===id);
+ const done=unlocked.includes(id);
+ const questions=s.questions;
+ document.getElementById("detailContent").innerHTML=`
+  <div class="detailhero">
+   <div class="seal">${s.symbol}</div>
+   <h2>${s.city}</h2><p>${s.theme}</p>
+   <div class="small">${s.date} · ${s.tag}</div>
+  </div>
+  <h3 class="sectiontitle">这一站的记忆</h3>
+  <div class="card">
+   <p class="small">欢迎来到${s.city}篇章。每座城市都有自己的故事，每一场演出都值得被认真收藏。</p>
+   <div class="rowinfo"><span>巡演日期</span><span>${s.date}</span></div>
+   <div class="rowinfo"><span>章节主题</span><span>${s.theme}</span></div>
+   <div class="rowinfo"><span>纪念关键词</span><span>${s.tag}</span></div>
+  </div>
+  <h3 class="sectiontitle">舞台与妆造线索</h3>
+  <div class="card">
+   <p class="small">${stageNotes[id]}</p>
+   <p class="small">具体造型以官方图片及可核实现场照片为准；未核实的细节不会写成事实。</p>
+   <button class="btn" onclick="go('lookbook')">进入妆造展厅 →</button>
+  </div>
+  <h3 class="sectiontitle">粉丝现场记忆挑战</h3>
+  <div class="card">
+   <p class="small">每站三道问题。既有巡演资料，也有观演情境题。完成挑战即可获得本章票根。</p>
+   <div id="quizArea"></div>
+  </div>
+  <h3 class="sectiontitle">现场影像资料</h3>
+  <div class="card">
+   <p class="small">可在视频平台搜索「陈立农 ${s.city} 青春为名 巡演」，优先查看官方发布或注明摄影者的现场记录。</p>
+   <button class="btn" onclick="openLink('https://search.bilibili.com/all?keyword='+encodeURIComponent('陈立农 '+s.city+' 青春为名 巡演'))">搜索本场影像 ↗</button>
+  </div>
+  ${done?'<div class="notice">✦ 你已经收藏过这一站的纪念票根。</div>':""}
+ `;
+ renderQuestion();
+ go("detail");
 }
-function answerQuiz(index){
-  if(quizAnswered)return;
-  quizAnswered=true;
-  const s=shows.find(x=>x.id===currentShow);
-  const buttons=document.querySelectorAll(".quiz-option");
-  buttons.forEach((b,i)=>{
-    b.disabled=true;
-    if(i===s.answer)b.classList.add("correct");
-    else if(i===index)b.classList.add("wrong");
-  });
-  const correct=index===s.answer;
-  document.getElementById("quizFeedback").innerHTML=correct?
-    `<span class="gold">✦ 回答正确！徽章已解锁。</span><br>${s.explain}`:
-    `再记住这一站吧。正确答案是：${s.options[s.answer]}。<br>${s.explain}`;
-  if(correct&&!unlocked.includes(currentShow)){
-    unlocked.push(currentShow);saveUnlocked();
-    toast("恭喜获得 "+s.city+" 纪念徽章！");
+function renderQuestion(){
+ const s=shows.find(x=>x.id===currentShow);
+ const q=s.questions[quizPosition];
+ const area=document.getElementById("quizArea");
+ if(!q)return;
+ area.innerHTML=`
+  <div class="quiznum">MEMORY QUESTION ${quizPosition+1} / ${s.questions.length}</div>
+  <div class="question">${q[0]}</div>
+  <div id="options">${q[1].map((o,i)=>`<button class="option" onclick="answerQuestion(${i})">${["A","B","C"][i]} · ${o}</button>`).join("")}</div>
+  <div class="feedback" id="quizFeedback"></div>
+  <div class="btnrow"><button class="btn goldbtn" id="quizNext" style="display:none" onclick="nextQuestion()">下一题 →</button></div>
+ `;
+}
+function answerQuestion(index){
+ if(quizLocked)return;
+ quizLocked=true;
+ const s=shows.find(x=>x.id===currentShow);
+ const q=s.questions[quizPosition];
+ const buttons=document.querySelectorAll("#options .option");
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q[2])b.classList.add("right");
+  else if(i===index)b.classList.add("wrong");
+ });
+ const correct=index===q[2];
+ if(correct)quizScore++;
+ document.getElementById("quizFeedback").innerHTML=
+  (correct?'<span class="green">回答正确 ✦</span>':'<span class="pink">再记住这一站吧。</span>')+"<br>"+q[3];
+ document.getElementById("quizNext").style.display="inline-block";
+ document.getElementById("quizNext").textContent=quizPosition===s.questions.length-1?"完成本章挑战":"下一题 →";
+}
+function nextQuestion(){
+ const s=shows.find(x=>x.id===currentShow);
+ if(quizPosition<s.questions.length-1){
+  quizPosition++;quizLocked=false;renderQuestion();
+  return;
+ }
+ const passed=quizScore>=2;
+ const area=document.getElementById("quizArea");
+ if(passed){
+  if(!unlocked.includes(currentShow)){
+   unlocked.push(currentShow);saveProgress();
   }
-  document.getElementById("nextQuiz").style.display="inline-block";
-  renderMap();
+  area.innerHTML=`
+   <div class="ticket">
+    <div class="tickettop">YOUTH MEMORY · OFFICIAL CHAPTER</div>
+    <h2>${s.city} · ${s.theme}</h2>
+    <div class="ticketdate">${s.date}</div>
+    <div class="ticketcode">TICKET NO. ${String(s.id).padStart(3,"0")} · SCORE ${quizScore}/3</div>
+   </div>
+   <p class="small gold">✦ 恭喜！你已获得本章纪念票根。</p>
+   <button class="btn goldbtn" onclick="go('collection')">查看我的票根收藏 →</button>
+  `;
+  toast("获得 "+s.city+" 纪念票根！");
+ }else{
+  area.innerHTML=`
+   <p class="pink">本次答对 ${quizScore} / 3 题，再试一次吧！</p>
+   <p class="small">答对两题即可解锁本章票根。</p>
+   <button class="btn goldbtn" onclick="openShow(${currentShow})">重新挑战</button>
+  `;
+ }
+ renderMap();updateHome();
 }
-function nextShow(){
-  if(currentShow<15)openShow(currentShow+1);
-  else go("album");
-}
-function renderAlbum(){
-  const grid=document.getElementById("albumGrid");
-  grid.innerHTML=shows.map(s=>{
-    const done=unlocked.includes(s.id);
-    return `<div class="album-item" style="opacity:${done?1:.38}">
-      <div class="emblem">${done?s.symbol:"?"}</div>
-      <strong>${s.city}</strong>
-      <span>${done?"已收藏":"未解锁"}</span>
-    </div>`;
-  }).join("");
-  const n=unlocked.length;
-  document.getElementById("albumCount").textContent=n+" / 15";
-  document.getElementById("albumProgress").style.width=(n/15*100)+"%";
-}
-function renderArchive(){
-  document.getElementById("archiveList").innerHTML=shows.map(s=>`
-    <div class="card">
-      <div style="display:flex;align-items:center;gap:12px">
-        <div class="emblem">${s.symbol}</div>
-        <div><strong style="font-size:14px">${s.city} · ${s.theme}</strong>
-        <div class="small">${s.date}</div></div>
-      </div>
-      <p class="small">${stageNotes[s.id]}</p>
-      <div class="small gold">舞台 / 服装 / 发型 / 妆容：资料持续补充中</div>
-    </div>`).join("");
+function renderTickets(){
+ const grid=document.getElementById("ticketGrid");
+ grid.innerHTML=shows.map(s=>{
+  const done=unlocked.includes(s.id);
+  return `<div class="badgeitem" style="opacity:${done?1:.4}">
+   <div class="seal">${done?s.symbol:"?"}</div>
+   <strong>${s.city}</strong>
+   <span>${done?s.theme:"尚未解锁"}</span>
+  </div>`;
+ }).join("");
+ document.getElementById("ticketCount").textContent=unlocked.length+" / 15";
+ document.getElementById("ticketProgress").style.width=(unlocked.length/15*100)+"%";
 }
 function updateHome(){
-  document.getElementById("homeCount").textContent=unlocked.length;
+ document.getElementById("homeUnlocked").textContent=unlocked.length;
 }
-function renderEnding(){
-  const n=unlocked.length;
-  document.getElementById("endingCount").textContent=n+" / 15";
-  document.getElementById("endingPercent").textContent=Math.round(n/15*100)+"%";
+function choose(btn,type,value){
+ const parent=btn.parentElement;
+ parent.querySelectorAll("button").forEach(b=>b.classList.remove("on"));
+ btn.classList.add("on");
+ if(type==="seat")selectedSeat=value;
+ if(type==="moment")selectedMoment=value;
+}
+function initDiarySelect(){
+ const sel=document.getElementById("diaryShow");
+ sel.innerHTML='<option value="">选择一场演出</option>'+shows.map(s=>
+  `<option value="${s.id}">${s.city} · ${s.date} · ${s.theme}</option>`
+ ).join("");
 }
 function saveDiary(){
-  const val=document.getElementById("diaryText").value;
-  localStorage.setItem("youth_diary",val);
-  document.getElementById("diaryStatus").textContent="✦ 已保存。愿这份回忆一直闪闪发光。";
-  toast("青春日记已保存");
+ const showId=document.getElementById("diaryShow").value;
+ const content=document.getElementById("diaryText").value.trim();
+ if(!content){toast("先写下一点回忆吧");return}
+ const s=shows.find(x=>x.id===Number(showId));
+ diaryEntries.unshift({
+  id:Date.now(),show:s?s.city+" · "+s.date:"未指定场次",
+  seat:selectedSeat||"未填写",moment:selectedMoment||"未填写",
+  content:content
+ });
+ localStorage.setItem("youth51_diary",JSON.stringify(diaryEntries));
+ document.getElementById("diaryText").value="";
+ selectedSeat="";selectedMoment="";
+ document.querySelectorAll(".choice button").forEach(b=>b.classList.remove("on"));
+ document.getElementById("diaryStatus").textContent="✦ 已保存。愿这份回忆一直闪闪发光。";
+ renderDiaryList();toast("观演日记已保存");
 }
-function loadDiary(){
-  document.getElementById("diaryText").value=localStorage.getItem("youth_diary")||"";
-  document.getElementById("diaryStatus").textContent="已读取本设备保存的日记。";
+function renderDiaryList(){
+ const el=document.getElementById("diaryList");
+ if(!diaryEntries.length){el.textContent="还没有保存日记。";return}
+ el.innerHTML=diaryEntries.map(d=>`
+  <div class="diaryentry">
+   <strong class="gold">${escapeHTML(d.show)}</strong>
+   <div class="small">观演区域：${escapeHTML(d.seat)} · 难忘瞬间：${escapeHTML(d.moment)}</div>
+   <p class="small">${escapeHTML(d.content)}</p>
+  </div>
+ `).join("");
 }
-updateHome();
+function escapeHTML(str){
+ return String(str).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function renderEnding(){
+ document.getElementById("endCount").textContent=unlocked.length+" / 15";
+ document.getElementById("endPercent").textContent=Math.round(unlocked.length/15*100)+"%";
+ document.getElementById("endDiary").textContent=diaryEntries.length;
+}
+initDiarySelect();
 renderMap();
+renderTickets();
+updateHome();
 </script>
 </body>
 </html>
