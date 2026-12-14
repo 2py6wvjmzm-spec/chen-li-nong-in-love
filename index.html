@@ -3,62 +3,483 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>心动讯号 | 陈立农主题互动模拟器</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#170f27">
+<title>青春为名｜十五场巡演回忆</title>
 <style>
+:root{
+ --bg:#130e20;--panel:#21182e;--pink:#e9a8c4;
+ --gold:#e9cf9a;--white:#fff5f7;--muted:#b9aabd;
+ --line:rgba(255,220,235,.15);
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f7eaf0;font-family:-apple-system,"PingFang SC",sans-serif;color:#59434e}
-.phone{max-width:420px;height:95vh;min-height:600px;margin:auto;background:#fffafd;border:7px solid #302a30;border-radius:38px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 15px 45px #9d718533}
-.top{text-align:center;padding:20px;background:#f5dce7}
-.top h2{margin:0}.top p{font-size:11px;color:#967a87}
-.notice{text-align:center;font-size:10px;color:#a18d97;padding:10px}
-.chat{flex:1;overflow:auto;padding:15px}
-.msg{padding:12px 15px;background:#f4e8ef;border-radius:15px;margin:12px 0;max-width:85%;line-height:1.6;font-size:14px}
-.me{background:#dcefe4;margin-left:auto}
-form{display:flex;padding:12px;gap:8px;border-top:1px solid #f0e3e9}
-input{flex:1;min-width:0;padding:12px;border:1px solid #eadce3;border-radius:22px;font-size:14px}
-button{border:0;background:#d98eaa;color:white;padding:0 18px;border-radius:22px}
-nav{display:flex;justify-content:space-around;padding:15px;border-top:1px solid #f0e3e9}
-nav button{background:transparent;color:#ad8295;padding:5px}
+body{
+ margin:0;color:var(--white);
+ background:
+ radial-gradient(ellipse at 15% 5%,#593052 0,transparent 35%),
+ radial-gradient(ellipse at 90% 30%,#34264d 0,transparent 38%),
+ linear-gradient(160deg,#130e20,#1b1026 65%,#100d1c);
+ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+ min-height:100vh;
+}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold)}
+header{
+ padding:25px 20px 15px;text-align:center;
+ border-bottom:1px solid var(--line);
+}
+.kicker{color:var(--gold);font-size:11px;letter-spacing:5px}
+.logo{font-family:serif;font-size:clamp(34px,9vw,58px);letter-spacing:5px;margin:12px 0 5px}
+.subtitle{color:#e7c8d8;font-size:12px;letter-spacing:3px}
+.topline{display:flex;justify-content:space-between;gap:10px;max-width:720px;margin:20px auto 0;color:var(--muted);font-size:12px}
+.progress{height:4px;background:#49354d;border-radius:9px;overflow:hidden;max-width:720px;margin:10px auto 0}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d68bab,#f2d8a5);transition:.4s}
+main{max-width:760px;margin:auto;padding:18px 15px 100px}
+.page{display:none;animation:fade .35s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{
+ border:1px solid rgba(255,220,235,.2);border-radius:22px;padding:28px 20px;
+ background:linear-gradient(145deg,rgba(114,67,105,.45),rgba(31,23,48,.88));
+ text-align:center;position:relative;overflow:hidden;
+}
+.hero:after{content:"✦";position:absolute;font-size:130px;color:#ffffff09;right:8px;bottom:-40px}
+.rose{font-size:38px}
+.hero h2{font-family:serif;font-size:27px;letter-spacing:3px;margin:12px 0}
+.hero p{color:#ddc9d8;font-size:13px;line-height:1.9;margin:8px 0}
+.gold{color:var(--gold)}
+.btn{
+ border:1px solid #d6a6bd;background:linear-gradient(120deg,#70425f,#9a5c78);
+ color:white;border-radius:30px;padding:12px 23px;font-size:13px;
+ box-shadow:0 6px 20px #0003;
+}
+.btn.secondary{background:#30233d;border-color:var(--line)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.section-title{font-family:serif;font-size:21px;letter-spacing:2px;margin:24px 0 12px}
+.note{font-size:12px;line-height:1.8;color:var(--muted)}
+.card{
+ background:rgba(37,27,49,.9);border:1px solid var(--line);
+ border-radius:17px;padding:17px;margin:12px 0;
+}
+.card h3{margin:0 0 8px;font-size:16px}
+.citygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.city{
+ text-align:left;background:linear-gradient(145deg,#30213e,#21182e);
+ border:1px solid var(--line);border-radius:15px;padding:14px;color:white;
+ min-height:105px;position:relative;
+}
+.city.locked{opacity:.48}
+.city.done{border-color:#d8b982}
+.city .num{color:var(--gold);font-size:11px;letter-spacing:2px}
+.city strong{display:block;font-size:17px;margin:8px 0 4px}
+.city small{color:var(--muted);font-size:10px}
+.city .stamp{position:absolute;right:12px;top:12px;color:var(--gold)}
+.chapter-head{text-align:center;padding:15px 5px 20px}
+.chapter-head .number{font-size:12px;letter-spacing:4px;color:var(--gold)}
+.chapter-head h2{font-family:serif;font-size:32px;margin:10px 0}
+.chapter-head .venue{color:var(--muted);font-size:12px}
+.memory{
+ background:linear-gradient(145deg,#39243e,#21182e);
+ border:1px solid #a76b8a66;border-radius:20px;padding:20px;
+ line-height:1.95;font-size:14px;color:#f3dfe9;
+}
+.memory .quote{font-family:serif;color:var(--gold);font-size:19px;line-height:1.6;margin:5px 0 15px}
+.memory p{margin:8px 0}
+.tag{display:inline-block;padding:4px 9px;border:1px solid #c28ba555;border-radius:20px;color:#e7b9ce;font-size:10px;margin:3px 3px 3px 0}
+.choice{
+ display:block;width:100%;text-align:left;padding:14px;margin:9px 0;
+ color:#f8eaf1;background:#30233d;border:1px solid var(--line);border-radius:13px;
+ font-size:13px;line-height:1.6;
+}
+.choice.selected{border-color:var(--gold);background:#493047}
+.choice:disabled{opacity:.75}
+.feedback{padding:13px;border-radius:12px;background:#30253b;color:#e9d4df;font-size:13px;line-height:1.8;margin-top:12px}
+.media-link{
+ display:flex;justify-content:space-between;align-items:center;gap:10px;
+ text-decoration:none;color:#f4d9e5;background:#2d2139;
+ border:1px solid var(--line);padding:13px;border-radius:12px;margin:8px 0;font-size:13px;
+}
+.media-link span:last-child{color:var(--gold)}
+.stamp-wall{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.stamp-item{
+ aspect-ratio:1;border:1px dashed #8d6d8c;border-radius:12px;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ color:#a995aa;font-size:10px;text-align:center;gap:5px;
+}
+.stamp-item.got{border:1px solid var(--gold);background:#59404c;color:#ffe7b2}
+.stamp-item b{font-size:22px}
+nav{
+ position:fixed;z-index:10;bottom:0;left:0;right:0;
+ background:rgba(20,14,31,.96);backdrop-filter:blur(14px);
+ border-top:1px solid var(--line);display:flex;justify-content:center;
+ padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+}
+nav button{background:none;border:0;color:#bdaebe;font-size:10px;flex:1;padding:5px 1px}
+nav button span{display:block;font-size:19px;margin-bottom:3px}
+nav button.active{color:var(--gold)}
+input,textarea{
+ width:100%;background:#191322;border:1px solid var(--line);
+ border-radius:12px;color:white;padding:12px;font:inherit;
+}
+textarea{min-height:110px;resize:vertical}
+.footer{text-align:center;color:#8e7d91;font-size:10px;line-height:1.8;padding:25px 5px}
+.hide{display:none!important}
+@media(min-width:600px){.citygrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<div class="phone">
-<header class="top">
-<h2>🌷 心动讯号</h2>
-<p>陈立农主题 · AI互动模拟器</p>
+<header>
+ <div class="kicker">BY THE NAME OF YOUTH</div>
+ <div class="logo">青春为名</div>
+ <div class="subtitle">十五场巡演回忆 · 农糖的青春纪念册</div>
+ <div class="topline"><span id="progressText">已收藏 0 / 15 场</span><span id="percent">0%</span></div>
+ <div class="progress"><i id="progressBar"></i></div>
 </header>
-<div class="notice">非官方粉丝向虚构互动作品</div>
-<div class="chat" id="chat">
-<div class="msg">嗨～欢迎来到这里！今天想聊些什么？😊</div>
+
+<main>
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="rose">🌹</div>
+  <div class="kicker">A JOURNEY OF LOVE & YOUTH</div>
+  <h2>把爱，存进青春</h2>
+  <p>十五场演出，十五座记忆坐标。<br>从第一次相见，到最后一次安可。<br>这一次，让我们重新走过那段旅程。</p>
+  <p class="gold">“下一次见到你，我要保持清醒。”</p>
+  <button class="btn" onclick="continueGame()">继续这场旅程</button>
+ </div>
+ <h3 class="section-title">✦ 巡演回忆地图</h3>
+ <div class="card">
+  <p class="note">游戏以十五场章节为主线。完成一站，收藏一枚印章。部分现场记忆来自粉丝公开分享，属于粉丝视角的记录，不代表官方逐字内容。</p>
+  <div class="stamp-wall" id="homeStamps"></div>
+ </div>
+ <h3 class="section-title">✦ 旅程的章节</h3>
+ <div class="citygrid" id="homeCities"></div>
+</section>
+
+<section class="page" id="map">
+ <h2 class="section-title">十五场 · 回忆地图</h2>
+ <p class="note">从第一站开始，按顺序解锁。已完成的章节可以反复进入。</p>
+ <div class="citygrid" id="mapCities"></div>
+</section>
+
+<section class="page" id="chapter">
+ <div id="chapterContent"></div>
+</section>
+
+<section class="page" id="collection">
+ <h2 class="section-title">🌹 我的巡演纪念册</h2>
+ <p class="note">每完成一场，就会获得一枚纪念印章。所有进度保存在当前设备浏览器中。</p>
+ <div class="card"><div class="stamp-wall" id="allStamps"></div></div>
+ <div class="card">
+  <h3>我的十五场旅程</h3>
+  <p id="collectionCount" class="gold">0 / 15 场已完成</p>
+  <p class="note">完成所有章节，就能解锁最终纪念信。</p>
+  <button class="btn" onclick="showEnding()">查看最终纪念信</button>
+ </div>
+ <div class="card">
+  <h3>写下你的现场记忆</h3>
+  <p class="note">你在哪一场见到他？那天最难忘的瞬间是什么？</p>
+  <textarea id="diary" placeholder="写下你的回忆……"></textarea>
+  <button class="btn secondary" onclick="saveDiary()">保存我的回忆</button>
+  <p class="note" id="diaryMsg"></p>
+ </div>
+</section>
+
+<section class="page" id="ending">
+ <div class="hero">
+  <div class="rose">👑🌹</div>
+  <div class="kicker">THE LAST PAGE</div>
+  <h2>青春不会散场</h2>
+  <p id="endingText">每一场相见，都值得被记得。</p>
+  <p class="gold">谢谢你，让我们有一段可以反复回忆的青春。</p>
+  <button class="btn secondary" onclick="go('collection')">回到纪念册</button>
+ </div>
+</section>
+
+<div class="footer">
+ 本作品为非官方粉丝纪念游戏，与陈立农本人及其团队无关联。<br>
+ 游戏中的互动文字为粉丝向虚构叙事，不是真人私信或本人发言。<br>
+ 饭拍视频归原作者所有，请尊重作者的拍摄与转载说明。
 </div>
-<form id="form">
-<input id="input" placeholder="说点什么吧..." autocomplete="off">
-<button>发送</button>
-</form>
+</main>
+
 <nav>
-<button type="button" onclick="alert('首页即将开放')">⌂ 首页</button>
-<button type="button" onclick="alert('互动记录即将开放')">♡ 记录</button>
+ <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>首页</button>
+ <button data-page="map" onclick="go('map')"><span>✧</span>十五场</button>
+ <button data-page="collection" onclick="go('collection')"><span>🌹</span>纪念册</button>
+ <button data-page="ending" onclick="showEnding()"><span>♡</span>终章</button>
 </nav>
-</div>
+
 <script>
-const form=document.getElementById('form');
-const input=document.getElementById('input');
-const chat=document.getElementById('chat');
-form.addEventListener('submit',function(e){
-e.preventDefault();
-const text=input.value.trim();
-if(!text)return;
-const mine=document.createElement('div');
-mine.className='msg me';
-mine.textContent=text;
-chat.appendChild(mine);
-input.value='';
-const reply=document.createElement('div');
-reply.className='msg';
-reply.textContent='收到你的消息啦～下一步我们就来接入 AI，让聊天变得更自然！🌷';
-setTimeout(()=>chat.appendChild(reply),500);
-});
+const cities = [
+ {name:"上海",date:"2024.12.28",venue:"上海东方体育中心",title:"青春秘语",
+  story:"旅程从上海开始。第一次以自己的名字站上个人巡演舞台，等待已久的相见终于发生。粉丝回顾中，上海被记作初相识、玫瑰花海与青春约定的起点。",
+  moment:"第一场相见，是整段旅程的起点。",
+  question:"十五场巡演的第一站在哪里？",
+  answers:["广州","上海","武汉"],correct:1,
+  extra:"粉丝记忆关键词：初相识、玫瑰、启航。",
+  media:[["B站搜索：上海站饭拍","https://search.bilibili.com/all?keyword=%E9%99%88%E7%AB%8B%E5%86%9C%20%E9%9D%92%E6%98%A5%E4%B8%BA%E5%90%8D%20%E4%B8%8A%E6%B5%B7%E7%AB%99%20%E9%A5%AD%E6%8B%8D"]]},
+ {name:"广州",date:"2025.02.22",venue:"广州体育馆1号馆",title:"青春约定",
+  story:"第二次相见，熟悉的城市又有了新的意义。粉丝回顾特别提到，这一站的小兔子应援棒第一次亮相。灯光亮起时，舞台和观众席之间有了共同的约定。",
+  moment:"让应援的光，成为彼此认出的信号。",
+  question:"广州站的粉丝回顾中，特别提到首次亮相的是什么？",
+  answers:["小兔子应援棒","金色披风","红色手环"],correct:0,
+  extra:"粉丝记忆关键词：应援棒、重逢、约定。",
+  media:[["B站搜索：广州站饭拍","https://search.bilibili.com/all?keyword=%E9%99%88%E7%AB%8B%E5%86%9C%20%E9%9D%92%E6%98%A5%E4%B8%BA%E5%90%8D%20%E5%B9%BF%E5%B7%9E%E7%AB%99%20%E9%A5%AD%E6%8B%8D"]]},
+ {name:"武汉",date:"2025.03.16",venue:"武汉光谷国际网球中心",title:"青春气息",
+  story:"武汉站留下了非常特别的互动记忆。粉丝们把这场称作一场特别的婚礼：胸花、婚礼进行曲，还有场馆里一起参与这段玩笑与浪漫的农糖。",
+  moment:"有些回忆，不需要真的举行仪式，也会被认真珍藏。",
+  question:"武汉站最有代表性的粉丝互动记忆是什么？",
+  answers:["生日派对","婚礼主题互动","毕业典礼"],correct:1,
+  extra:"粉丝记忆关键词：胸花、婚礼进行曲、浪漫互动。",
+  media:[["B站搜索：武汉站饭拍","https://search.bilibili.com/all?keyword=%E9%99%88%E7%AB%8B%E5%86%9C%20%E9%9D%92%E6%98%A5%E4%B8%BA%E5%90%8D%20%E6%AD%A6%E6%B1%89%E7%AB%99%20%E9%A5%AD%E6%8B%8D"]]},
+ {name:"北京",date:"2025.06.21",venue:"北京首都体育馆",title:"青春续写",
+  story:"北京是他出道故事里重要的城市。粉丝直拍记录下《我怀念的》等舞台。熟悉的旋律让人想起那些年一路走来的不容易，也让这一晚有了特别的重量。",
+  moment:"从那年走到今天，原来已经走了这么远。",
+  question:"北京首站的粉丝回顾里，特别提到哪首歌唤起了出道回忆？",
+  answers:["《我怀念的》","《夏夜最后的烟火》","《胆小鬼》"],correct:0,
+  extra:"粉丝记忆关键词：出道回忆、我怀念的、青春续写。",
+  media:[
+   ["B站：北京站4K饭拍合集","https://www.bilibili.com/video/BV1akKSzbEBG/"],
+   ["B站：北京站自存全场","https://www.bilibili.com/video/BV1rLeXzQEtz/"]
+  ]},
+ {name:"宁波",date:"2025.07.19",venue:"宁波奥体中心体育馆",title:"街头拥抱",
+  story:"宁波站的粉丝回顾里，留下了一个很温柔的故事：街头拥抱活动。比起舞台上的灯光，这种近距离的相遇，让许多粉丝记住了这座城市。",
+  moment:"有时候，一次拥抱就足以让奔赴有了意义。",
+  question:"宁波站粉丝回顾中，特别提到的活动是什么？",
+  answers:["街头拥抱","海边烟花","签名球衣"],correct:0,
+  extra:"粉丝记忆关键词：街头拥抱、近距离、温柔。",
+  media:[["B站搜索：宁波站饭拍","https://search.bilibili.com/all?keyword=%E9%99%88%E7%AB%8B%E5%86%9C%20%E9%9D%92%E6%98%A5%E4%B8%BA%E5%90%8D%20%E5%AE%81%E6%B3%A2%E7%AB%99%20%E9%A5%AD%E6%8B%8D"]]},
+ {name:"深圳",date:"2025.08.22",venue:"深圳体育中心春茧体育馆",title:"盛夏回声",
+  story:"深圳的夏天留下了舞台之外的记忆。粉丝回顾提到，这里也有街头拥抱活动；同时也提醒大家，喜欢与支持需要边界，不能打扰艺人的正常生活。",
+  moment:"热爱可以很热烈，也可以很有分寸。",
+  question:"粉丝回顾中，深圳站也曾提到什么活动？",
+  answers:["街头拥抱","海边露营","城市骑行"],correct:0,
+  extra:"粉丝记忆关键词：盛夏、街头拥抱、尊重边界。",
+  media:[["B站搜索：深圳站饭拍","https://search.bilibili.com/all?keyword=%E9%99%88%E7%AB%8B%E5%86%9C%20%E9%9D%92%E6%98%A5%E4%B8%BA%E5%90%8D%20%E6%B7%B1%E5%9C%B3%E7%AB%99%20%E9%A5%AD%E6%8B%8D"]]},
+ {name:"重庆",date:"2025.10.03",venue:"重庆华熙LIVE·鱼洞",title:"生日限定",
+  story:"重庆站是生日场。粉丝回顾写下了来自不同地方的农糖赶来庆祝生日、全场一起唱生日歌的画面。对很多人来说，这一站不只是演出，也是一场共同庆祝。",
+  moment:"生日快乐，这一晚的祝福有很多很多份。",
+  question:"重庆站为什么被许多粉丝称为特别的一站？",
+  answers:["生日场","巡演首站","纪录片首映"],correct:0,
+  extra:"粉丝记忆关键词：生日、合唱、远道而来的祝福。",
+  media:[["B站搜索：重庆生日场饭拍","https://search.bilibili.com/all?keyword=%E9%99%88%E7%AB%8B%E5%86%9C%20%E9%87%8D%E5%BA%86%E7%94%9F%E6%97%A5%E5%9C%BA%20%E9%A5%AD%E6%8B%8D"]]},
+ {name:"泉州",date:"2025.11.22",venue:"晋江市第二体育中心主体育馆",title:"风景专属",
+  story:"泉州站的粉丝回忆里，有女团舞带来的惊喜，也有《你就是我的风景》这样的专属情绪。每一站都有新内容，让重复奔赴也能遇见不一样的惊喜。",
+  moment:"原来每一座城市，都能成为一首歌的注脚。",
+  question:"泉州站粉丝回顾中，提到的专属歌曲是哪首？",
+  answers:["《我怀念的》","《你就是我的风景》","《童话》"],correct:1,
+  extra:"粉丝记忆关键词：特别舞台、专属歌曲、风景。",
+  media:[["B站搜索：泉州站饭拍","https://search.bilibili.com/all?keyword=%E9%99%88%E7%AB%8B%E5%86%9C%20%E9%9D%92%E6%98%A5%E4%B8%BA%E5%90%8D%20%E6%B3%89%E5%B7%9E%E7%AB%99%20%E9%A5%AD%E6%8B%8D"]]},
+ {name:"合肥",date:"2025.12.27",venue:"合肥少荃体育中心体育馆",title:"一周年的雪",
+  story:"合肥站恰逢巡演一周年附近。粉丝回顾里写下了像雪一样的浪漫回忆，也记录了《乌兰巴托的夜》带来的特别情绪。那一晚，回忆有了冬天的温度。",
+  moment:"把一场雪，留在共同的记忆里。",
+  question:"合肥站粉丝回顾中特别提到哪首歌？",
+  answers:["《乌兰巴托的夜》","《童话》","《孤独患者》"],correct:0,
+  extra:"粉丝记忆关键词：一周年、雪、《乌兰巴托的夜》。",
+  media:[
+   ["B站：合肥站全程、彩排、直拍及纪录片合集","https://www.bilibili.com/video/BV1dVnZ63ECZ/"],
+   ["B站搜索：合肥站其他饭拍","https://search.bilibili.com/all?keyword=%E9%99%88%E7%AB%8B%E5%86%9C%20%E5%90%88%E8%82%A5%E7%AB%99%20%E9%A5%AD%E6%8B%8D"]
+  ]},
+ {name:"成都",date:"2026.01.31",venue:"五粮液文化体育中心综合体育馆",title:"赶路的人",
+  story:"成都站是旅程中的重要一页。粉丝直拍记录了多段舞台、Talking 和安可，也留下了与梁咏琪合作舞台的现场影像。舞台之外，成都也承载着此前生日会和巡演宣布的记忆。",
+  moment:"一路赶路，一路长大。",
+  question:"成都站的直拍选集中，记录了哪位歌手参与的合作舞台？",
+  answers:["杨丞琳","梁咏琪","张碧晨"],correct:1,
+  extra:"粉丝记忆关键词：全程直拍、合作舞台、赶路。",
+  media:[
+   ["B站：成都站全程相机与手机直拍","https://www.bilibili.com/video/BV11ZZXBqEgo/"],
+   ["B站搜索：成都站其他饭拍","https://search.bilibili.com/all?keyword=%E9%99%88%E7%AB%8B%E5%86%9C%20%E6%88%90%E9%83%BD%E7%AB%99%20%E9%A5%AD%E6%8B%8D"]
+  ]},
+ {name:"南京",date:"2026.03.21",venue:"梦之蓝青奥体育公园体育馆",title:"未完待续",
+  story:"南京站的粉丝记忆里有《指纹》，也有安可时卸下妆容的瞬间。粉丝把这个画面理解为一种坦诚：舞台结束之后，也想把真实的自己留在记忆里。",
+  moment:"舞台灯光会暗下来，但记忆不会。",
+  question:"南京站的粉丝回顾中特别提到，安可时发生了什么？",
+  answers:["卸下妆容","换上校服","邀请粉丝合唱生日歌"],correct:0,
+  extra:"粉丝记忆关键词：指纹、安可、卸妆卸装。",
+  media:[["B站搜索：南京站饭拍","https://search.bilibili.com/all?keyword=%E9%99%88%E7%AB%8B%E5%86%9C%20%E9%9D%92%E6%98%A5%E4%B8%BA%E5%90%8D%20%E5%8D%97%E4%BA%AC%E7%AB%99%20%E9%A5%AD%E6%8B%8D"]]},
+ {name:"大连",date:"2026.04.25",venue:"大连体育中心体育馆",title:"北方来信",
+  story:"大连站让等待北方巡演的粉丝终于迎来了相见。官方场馆资料确认，大连是巡演走过的城市之一；粉丝回顾则记录了北方粉丝对这场演出的期待。",
+  moment:"跨过山海，也终于来到你期待的地方。",
+  question:"大连站对许多北方粉丝来说，最特别的意义是什么？",
+  answers:["第一次巡演","终于等到北方场","生日场"],correct:1,
+  extra:"粉丝记忆关键词：北方、等待、相见。",
+  media:[["B站搜索：大连站饭拍","https://search.bilibili.com/all?keyword=%E9%99%88%E7%AB%8B%E5%86%9C%20%E9%9D%92%E6%98%A5%E4%B8%BA%E5%90%8D%20%E5%A4%A7%E8%BF%9E%E7%AB%99%20%E9%A5%AD%E6%8B%8D"]]},
+ {name:"澳门",date:"2026.05.16",venue:"澳门特别场",title:"童话水晶球",
+  story:"澳门站的粉丝回顾里，有红毯、紫色造型和《童话》舞台。有人把那晚的画面比作一颗水晶球：灯光、音乐与观众席的情绪，都被封存在那一刻。",
+  moment:"如果青春是一场童话，希望这一页永远闪闪发光。",
+  question:"澳门站粉丝回顾中，特别提到哪首歌曲？",
+  answers:["《童话》","《我怀念的》","《乌兰巴托的夜》"],correct:0,
+  extra:"粉丝记忆关键词：红毯、紫色造型、童话。",
+  media:[["B站搜索：澳门站饭拍","https://search.bilibili.com/all?keyword=%E9%99%88%E7%AB%8B%E5%86%9C%20%E9%9D%92%E6%98%A5%E4%B8%BA%E5%90%8D%20%E6%BE%B3%E9%97%A8%E7%AB%99%20%E9%A5%AD%E6%8B%8D"]]},
+ {name:"北京收官",date:"2026.06.27",venue:"北京收官战",title:"盛夏约定",
+  story:"国内收官战回到北京。粉丝记录了《Ei Ei》开场和《我永远记得》安可。十五场旅程中，许多城市的回忆在这一晚汇合，像是对一路奔赴的郑重回应。",
+  moment:"这青春赶路的旅程，我永远记得。",
+  question:"北京国内收官战的粉丝记录中，安可特别提到了哪首歌？",
+  answers:["《我永远记得》","《童话》","《密室逃脱》"],correct:0,
+  extra:"粉丝记忆关键词：国内收官、Ei Ei、我永远记得。",
+  media:[["B站搜索：北京收官战饭拍","https://search.bilibili.com/all?keyword=%E9%99%88%E7%AB%8B%E5%86%9C%20%E5%8C%97%E4%BA%AC%E6%94%B6%E5%AE%98%E6%88%98%20%E9%A5%AD%E6%8B%8D"]]},
+ {name:"马来西亚",date:"2026.08.01",venue:"云顶世界云星剧场",title:"青春惊喜",
+  story:"最后一场特别场来到马来西亚云顶。粉丝回顾记录了送玫瑰、邀请粉丝上台互动的画面，也提到安可时的小王子造型与《夏夜最后的烟火》。这趟旅程，在跨越山海之后，留下了温柔的句点。",
+  moment:"玫瑰会继续盛开，青春也会继续向前。",
+  question:"马来西亚特别场的粉丝回顾中，最令人难忘的互动之一是什么？",
+  answers:["送玫瑰花","放飞气球","全场交换礼物"],correct:0,
+  extra:"粉丝记忆关键词：云顶、玫瑰、小王子、特别场。",
+  media:[["B站搜索：马来西亚云顶特别场饭拍","https://search.bilibili.com/all?keyword=%E9%99%88%E7%AB%8B%E5%86%9C%20%E9%A9%AC%E6%9D%A5%E8%A5%BF%E4%BA%9A%20%E4%BA%91%E9%A1%B6%20%E7%89%B9%E5%88%AB%E5%9C%BA%20%E9%A5%AD%E6%8B%8D"]]}
+];
+
+const KEY="youth_memory_game_v1";
+let state={done:[],diary:""};
+try{state={...state,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
+let current=0,answered=false;
+
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+ updateProgress();
+}
+function updateProgress(){
+ const n=state.done.length,p=Math.round(n/15*100);
+ document.getElementById("progressText").textContent=`已收藏 ${n} / 15 场`;
+ document.getElementById("percent").textContent=p+"%";
+ document.getElementById("progressBar").style.width=p+"%";
+ document.getElementById("collectionCount").textContent=n+" / 15 场已完成";
+}
+function go(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ if(id==="home")renderHome();
+ if(id==="map")renderMap();
+ if(id==="collection")renderCollection();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function continueGame(){
+ const next=cities.findIndex((c,i)=>!state.done.includes(i));
+ openChapter(next<0?14:next);
+}
+function cityCard(i){
+ const c=cities[i],done=state.done.includes(i),locked=i>0&&!state.done.includes(i-1);
+ return `<button class="city ${locked?"locked":""} ${done?"done":""}" ${locked?"disabled":`onclick="openChapter(${i})"`}>
+ <span class="num">CHAPTER ${String(i+1).padStart(2,"0")}</span>
+ <span class="stamp">${done?"✦":"♡"}</span>
+ <strong>${c.name}</strong><small>${c.date} · ${c.title}</small>
+ </button>`;
+}
+function renderHome(){
+ document.getElementById("homeCities").innerHTML=cities.map((c,i)=>cityCard(i)).join("");
+ document.getElementById("homeStamps").innerHTML=cities.map((c,i)=>`<div class="stamp-item ${state.done.includes(i)?"got":""}"><b>${state.done.includes(i)?"🌹":"♡"}</b>${String(i+1).padStart(2,"0")}</div>`).join("");
+ updateProgress();
+}
+function renderMap(){
+ document.getElementById("mapCities").innerHTML=cities.map((c,i)=>cityCard(i)).join("");
+}
+function openChapter(i){
+ if(i<0||i>=15)return;
+ if(i>0&&!state.done.includes(i-1)&&!state.done.includes(i)){
+ alert("先完成上一场回忆，再继续这段旅程吧。");
+ return;
+ }
+ current=i;answered=false;
+ const c=cities[i],done=state.done.includes(i);
+ const media=c.media.map(m=>`<a class="media-link" href="${m[1]}" target="_blank" rel="noopener"><span>🎥 ${m[0]}</span><span>打开 ↗</span></a>`).join("");
+ document.getElementById("chapterContent").innerHTML=`
+ <div class="chapter-head">
+ <div class="number">CHAPTER ${String(i+1).padStart(2,"0")} / 15</div>
+ <h2>${c.name}</h2><div class="venue">${c.date} · ${c.venue}</div>
+ <div class="tag">${c.title}</div>
+ ${done?'<div class="tag">✦ 已收藏</div>':""}
+ </div>
+ <div class="memory">
+ <div class="quote">「${c.moment}」</div>
+ <p>${c.story}</p>
+ <p class="note">✦ ${c.extra}</p>
+ </div>
+ <h3 class="section-title">🎥 农糖的镜头</h3>
+ <p class="note">饭拍搜索入口会打开平台原始搜索结果。具体视频由原作者上传，记得查看作者的转载说明。</p>
+ ${media}
+ <h3 class="section-title">✦ 记忆选择</h3>
+ <p class="note">如果那晚你也在现场，你最想把哪一种心情留在票根里？</p>
+ <div id="choices">
+ <button class="choice" onclick="chooseMood(this,'心跳')">♡ 心跳：灯光亮起的那一刻，我还是会紧张。</button>
+ <button class="choice" onclick="chooseMood(this,'感动')">♡ 感动：听见熟悉的歌，突然就想哭了。</button>
+ <button class="choice" onclick="chooseMood(this,'珍藏')">♡ 珍藏：不管过去多久，我都会记得这一天。</button>
+ </div>
+ <div id="moodFeedback" class="feedback hide"></div>
+ <h3 class="section-title">✦ 现场回忆问答</h3>
+ <div class="card">
+ <p>${c.question}</p>
+ <div id="answers">${c.answers.map((a,j)=>`<button class="choice" onclick="answer(${j},this)">${["A","B","C"][j]} · ${a}</button>`).join("")}</div>
+ <div id="answerFeedback" class="feedback hide"></div>
+ </div>
+ <div class="card">
+ <h3>🎟️ 本场纪念票根</h3>
+ <p class="note">完成回忆选择和问答，即可收藏本场票根。</p>
+ <button class="btn" id="finishBtn" onclick="finishChapter()" disabled>${done?"已收藏本场":"收藏这一场回忆"}</button>
+ <button class="btn secondary" onclick="go('map')">返回十五场地图</button>
+ </div>`;
+ if(done){
+  document.getElementById("finishBtn").disabled=false;
+  document.getElementById("finishBtn").textContent="重新收藏 / 已完成";
+ }
+ window.scrollTo({top:0,behavior:"smooth"});
+ go("chapter");
+}
+function chooseMood(el,mood){
+ document.querySelectorAll("#choices .choice").forEach(b=>b.classList.remove("selected"));
+ el.classList.add("selected");
+ const box=document.getElementById("moodFeedback");
+ box.classList.remove("hide");
+ box.textContent=`你把「${mood}」留在了这一站的回忆里。每个人的青春，都有自己的镜头。`;
+ checkReady();
+}
+function answer(j,el){
+ if(answered)return;
+ answered=true;
+ const c=cities[current],ok=j===c.correct;
+ document.querySelectorAll("#answers .choice").forEach((b,k)=>{
+  b.disabled=true;
+  if(k===c.correct)b.classList.add("selected");
+ });
+ const box=document.getElementById("answerFeedback");
+ box.classList.remove("hide");
+ box.innerHTML=ok?"答对啦！这枚记忆碎片属于你。🌹":"没关系，回忆不只有标准答案。正确答案是："+c.answers[c.correct]+"。";
+ checkReady();
+}
+function checkReady(){
+ const mood=document.querySelector("#choices .selected");
+ if(mood&&answered)document.getElementById("finishBtn").disabled=false;
+}
+function finishChapter(){
+ if(!state.done.includes(current)){
+  state.done.push(current);state.done.sort((a,b)=>a-b);save();
+ }
+ const next=current+1;
+ if(next<15){
+  if(confirm("这一站的票根已经收藏！要继续下一场吗？"))openChapter(next);
+  else go("collection");
+ }else{
+  alert("十五场回忆全部收藏完成！终章已经为你打开。");
+  showEnding();
+ }
+}
+function renderCollection(){
+ document.getElementById("allStamps").innerHTML=cities.map((c,i)=>`<div class="stamp-item ${state.done.includes(i)?"got":""}"><b>${state.done.includes(i)?"🌹":"♡"}</b>${c.name}</div>`).join("");
+ document.getElementById("diary").value=state.diary||"";
+ updateProgress();
+}
+function saveDiary(){
+ state.diary=document.getElementById("diary").value;
+ save();
+ document.getElementById("diaryMsg").textContent="已保存在这台设备的浏览器里。";
+}
+function showEnding(){
+ const n=state.done.length;
+ document.getElementById("endingText").textContent=n===15?
+ "十五场，你已经把每一枚票根都收藏好了。从上海的初相识，到云顶的玫瑰，这段青春有了完整的纪念。":
+ `你已经收藏了 ${n} 场回忆。还有 ${15-n} 场等待你去点亮。无论从哪一站开始想念，都可以慢慢走回来。`;
+ go("ending");
+}
+renderHome();
+updateProgress();
 </script>
 </body>
 </html>
