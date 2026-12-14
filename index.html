@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心动讯号 | 陈立农主题互动模拟器</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7eaf0;font-family:-apple-system,"PingFang SC",sans-serif;color:#59434e}
+.phone{max-width:420px;height:95vh;min-height:600px;margin:auto;background:#fffafd;border:7px solid #302a30;border-radius:38px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 15px 45px #9d718533}
+.top{text-align:center;padding:20px;background:#f5dce7}
+.top h2{margin:0}.top p{font-size:11px;color:#967a87}
+.notice{text-align:center;font-size:10px;color:#a18d97;padding:10px}
+.chat{flex:1;overflow:auto;padding:15px}
+.msg{padding:12px 15px;background:#f4e8ef;border-radius:15px;margin:12px 0;max-width:85%;line-height:1.6;font-size:14px}
+.me{background:#dcefe4;margin-left:auto}
+form{display:flex;padding:12px;gap:8px;border-top:1px solid #f0e3e9}
+input{flex:1;min-width:0;padding:12px;border:1px solid #eadce3;border-radius:22px;font-size:14px}
+button{border:0;background:#d98eaa;color:white;padding:0 18px;border-radius:22px}
+nav{display:flex;justify-content:space-around;padding:15px;border-top:1px solid #f0e3e9}
+nav button{background:transparent;color:#ad8295;padding:5px}
+</style>
+</head>
+<body>
+<div class="phone">
+<header class="top">
+<h2>🌷 心动讯号</h2>
+<p>陈立农主题 · AI互动模拟器</p>
+</header>
+<div class="notice">非官方粉丝向虚构互动作品</div>
+<div class="chat" id="chat">
+<div class="msg">嗨～欢迎来到这里！今天想聊些什么？😊</div>
+</div>
+<form id="form">
+<input id="input" placeholder="说点什么吧..." autocomplete="off">
+<button>发送</button>
+</form>
+<nav>
+<button type="button" onclick="alert('首页即将开放')">⌂ 首页</button>
+<button type="button" onclick="alert('互动记录即将开放')">♡ 记录</button>
+</nav>
+</div>
+<script>
+const form=document.getElementById('form');
+const input=document.getElementById('input');
+const chat=document.getElementById('chat');
+form.addEventListener('submit',function(e){
+e.preventDefault();
+const text=input.value.trim();
+if(!text)return;
+const mine=document.createElement('div');
+mine.className='msg me';
+mine.textContent=text;
+chat.appendChild(mine);
+input.value='';
+const reply=document.createElement('div');
+reply.className='msg';
+reply.textContent='收到你的消息啦～下一步我们就来接入 AI，让聊天变得更自然！🌷';
+setTimeout(()=>chat.appendChild(reply),500);
+});
+</script>
+</body>
+</html>
